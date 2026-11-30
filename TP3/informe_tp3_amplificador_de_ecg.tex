@@ -1,0 +1,397 @@
+\documentclass{plantilla}
+
+\setlength{\marginparwidth}{2cm}
+
+% --- Metadatos del Informe ---
+\titulo{Trabajo Práctico Nro 3: Amplificador de ECG}
+\autores{Filsinger Gonzalo, Perea Ignacio, Parfait Manuel}
+\materia{Electrónica Aplicada II}
+\comision{4R2}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+En este informe se presenta el diseño, la simulación en LTspice y la caracterización experimental de un amplificador de instrumentación con filtrado pasabanda integrado orientado a la adquisición de señales electrocardiográficas (ECG) en Derivación~I. Donde se utiliza el amplificador operacional cuádruple TL084 y se dimensionan las redes resistivas y capacitivas para acotar la banda pasante. Finalmente, se detallan la calibración en banda media, la medición experimental del RRMC, el relevamiento del diagrama de Bode y la validación funcional con un simulador de señal ECG de laboratorio.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Amplificador de instrumentación, ECG, TL084, RRMC, respuesta en frecuencia, Diagrama de Bode, LTspice.
+\end{IEEEkeywords}
+
+\section{Introducción}
+\IEEEPARstart{L}{a} adquisición analógica de biopotenciales cardíacos presenta problemas debido a la muy baja amplitud de la señal útil y a la presencia de interferencias eléctricas que la superan en magnitud. El corazón humano opera como una bomba de cuatro cámaras (aurículas y ventrículos, derechos e izquierdos) cuyo ciclo mecánico alterna entre contracción (sístole) y relajación (diástole). Cada evento mecánico está precedido por un impulso bioeléctrico que se propaga a través del tejido corporal y puede registrarse sobre la piel como una diferencia de potencial del orden de $1\,\mathrm{mV}_{pp}$.
+
+La morfología de un electrocardiograma (ECG) normal se caracteriza por tres eventos principales:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Onda P:} refleja la despolarización auricular previa a la contracción de las aurículas; es una onda lenta y de baja amplitud ($\approx 0{,}2\mV$).
+    \item \textbf{Complejo QRS:} corresponde a la despolarización ventricular previa a la eyección de sangre; concentra la mayor amplitud, energía y componentes de frecuencia más elevadas de la señal.
+    \item \textbf{Onda T:} representa la repolarización ventricular, etapa en la que el músculo cardíaco recupera su estado eléctrico basal antes de la siguiente diástole.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.40\textwidth]{imagenes/electro.png}
+    \caption{ECG del corazón con ritmo normal.}
+    \label{fig:electro}
+\end{figure}
+
+Para la medición se adopta la \textbf{Derivación~I} del sistema de Einthoven, definida vectorialmente como:
+\begin{equation}
+    V_{\text{Derivación I}} = V_{LA} - V_{RA}
+    \label{eq:derivacion1}
+\end{equation}
+donde el electrodo del brazo izquierdo ($LA$) ingresa a la terminal no inversora ($e_1$), el del brazo derecho ($RA$) a la terminal inversora ($e_2$) y el de la pierna derecha ($RL$) establece la referencia analógica (masa) del circuito. Debido al acoplamiento capacitivo con la red eléctrica de $50\Hz$, ambos brazos captan simultáneamente una interferencia en fase (señal de modo común) la cual es más grande que la señal del corazón.
+En función de estas condiciones físicas, se establecen las especificaciones de diseño resumidas en la Tabla~\ref{tab:especificaciones}.
+
+\begin{table}[H]
+\centering
+\caption{Especificaciones de diseño del amplificador de ECG.}
+\label{tab:especificaciones}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Valor objetivo} & \textbf{Criterio técnico} \\ \midrule
+Señal de entrada & $1\,\mathrm{mV}_{pp}$ & Amplitud superficial del QRS \\
+Ganancia ($A_{md}$) & $60\,\mathrm{dB}$ ($1000\,\mathrm{V/V}$) & Salida útil de $\approx 1\,\mathrm{V}_{pp}$ \\
+$f_{\mathrm{LOW}}$ ($-3\,\mathrm{dB}$) & $0{,}05\Hz$ & Rechazo de deriva galvánica \\
+$f_{\mathrm{HIGH}}$ ($-3\,\mathrm{dB}$) & $100\Hz$ & Atenuación de ruido EMG/HF \\
+Acoplamiento & En CA & Evita saturación por CC/offset \\
+$Z_i$ & $> 5\Mohm$ & No cargar la interfaz piel-electrodo \\
+RRMC & $\gg 80\,\mathrm{dB}$ & Supresión de red de $50\Hz$ \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Selección del Operacional y Arquitectura del Circuito}
+
+\subsection{Selección del Amplificador Operacional}
+Se seleccionó la familia BiFET en su versión cuádruple \textbf{TL084}, sus parámetros a tener en cuanta están resumidos en la Tabla~\ref{tab:comparativa_ao}.
+
+\begin{table}[H]
+\centering
+\caption{Parámetros importantes del TL084.}
+\label{tab:caracteristicas_ao}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parámetro} &  \textbf{TL081/084 (BiFET)} & \textbf{Relevancia en ECG} \\ \midrule
+$Z_i$ &  $> 10^{12}\ohm$ & Crítico (electrodo-piel) \\
+$I_B$ &  $30\,\mathrm{pA}$ & Crítico (sin polarización) \\
+RRMC típico & $86\,\mathrm{dB}$ &  $> 80\,\mathrm{dB}$ \\
+$V_{OS}$ & $3\mV$ & Compensado con acople CA \\
+Costo relativo & Bajo & Factor económico \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Su impedancia de entrada del orden de los teraohms y su corriente de polarización de $30\,\mathrm{pA}$ evitan caídas de tensión por efecto divisor frente a la impedancia de contacto piel-electrodo e impiden la polarización de los electrodos. Si bien su tensión de offset de entrada ($3\mV$) es considerablemente alta, el acoplamiento en corriente alterna entre etapas bloquea su amplificación en continua. Asimismo, integrar los cuatro operacionales ($U_1$ a $U_4$) en un mismo encapsulado simplifica el trazado del circuito en la placa y garantiza un comportamiento térmico homogéneo en todas las etapas.
+
+\subsection{Arquitectura del Amplificador de Instrumentación}
+Para obtener simultáneamente alta impedancia de entrada, ganancia diferencial ajustable y elevado rechazo en modo común, se implementó una topología clásica de amplificador de instrumentación de tres operacionales ($U_1$, $U_2$ y $U_3$), la cual tiene a la entrada una red de protección contra sobretensiones de diodos 1N4148, seguida por una cuarta etapa de ganancia y calibración final ($U_4$).
+
+El análisis de transferencia del bloque de instrumentación se plantea en función de las impedancias genéricas $Z_1$, $Z_2$, $Z_3$ y $Z_4$ imponiendo simetría entre las ramas emparejadas de cada etapa:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.47\textwidth]{imagenes/amp-inst.png}
+    \caption{Esquema utilizado para el desarrollo matemático.}
+    \label{fig:amp-ins}
+\end{figure}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Segunda etapa -- Restador de precisión ($U_3$):} toma las tensiones de salida $e_{o1}$ y $e_{o2}$ provenientes de la etapa de entrada y elimina el modo común. Al mantener simétricas las impedancias de entrada ($Z_3$) y de realimentación/referencia ($Z_4$) en ambas ramas del operacional, la salida queda dada por:
+    \begin{equation}
+        e_o = (e_{o2} - e_{o1}) \cdot \frac{Z_4}{Z_3}
+        \label{eq:restador}
+    \end{equation}
+
+    \item \textbf{Primera etapa -- Amplificación diferencial de entrada ($U_1$ y $U_2$):} ambos operacionales reciben la señal por sus entradas no inversoras y comparten la impedancia $Z_1$ entre sus terminales inversoras junto con las impedancias de realimentación simétricas $Z_2$. Ante una excitación diferencial simétrica, el punto medio de $Z_1$ actúa como una masa virtual, por lo que cada operacional se comporta como una etapa no inversora con impedancia a referencia igual a $Z_1/2$:
+    \begin{equation}
+        e_{o2} = e_2 \cdot \left(1 + 2 \cdot \frac{Z_2}{Z_1}\right)
+        \label{eq:eo2}
+    \end{equation}
+    \begin{equation}
+        e_{o1} = e_1 \cdot \left(1 + 2 \cdot \frac{Z_2}{Z_1}\right)
+        \label{eq:eo1}
+    \end{equation}
+\end{enumerate}
+
+Reemplazando~\eqref{eq:eo2} y~\eqref{eq:eo1} en~\eqref{eq:restador}, y extrayendo factor común $(e_2 - e_1)$, se obtiene la función de transferencia diferencial general del amplificador de instrumentación:
+\begin{equation}
+    \frac{e_o}{e_2 - e_1} = \left(1 + 2 \cdot \frac{Z_2}{Z_1}\right) \cdot \frac{Z_4}{Z_3}
+    \label{eq:ai_general}
+\end{equation}
+
+Para analizar el comportamiento frente a interferencias en modo común, basta observar que por cortocircuito virtual en $U_1$ y $U_2$ la corriente que circula por $Z_1$ y por ambas impedancias $Z_2$ vale:
+\begin{equation}
+    I_{Z1} = \frac{e_2 - e_1}{Z_1}
+    \label{eq:iz1}
+\end{equation}
+Descomponiendo una señal de entrada genérica en su componente común y diferencial ($e_2 = e_{mc} + e_d/2$ y $e_1 = e_{mc} - e_d/2$), las tensiones reales a la salida de la primera etapa resultan:
+\begin{align}
+    e_{o2} &= e_{mc} + \frac{e_d}{2}\left(1 + 2 \cdot \frac{Z_2}{Z_1}\right) \label{eq:eo2_gen} \\
+    e_{o1} &= e_{mc} - \frac{e_d}{2}\left(1 + 2 \cdot \frac{Z_2}{Z_1}\right) \label{eq:eo1_gen}
+\end{align}
+Cuando incide únicamente una señal de modo común ($e_1 = e_2 = e_{mc}$, con $e_d = 0$), de~\eqref{eq:iz1} se verifica que $I_{Z1} = 0$, por lo que~\eqref{eq:eo2_gen} y~\eqref{eq:eo1_gen} se reducen a $e_{o1} = e_{o2} = e_{mc}$. Es decir, la primera etapa actúa como un seguidor de tensión ($A_{mc,1} = 1$) para el ruido común, evitando saturaciones previas antes de que el restador $U_3$ cancele dicha componente al efectuar la diferencia $(e_{o2} - e_{o1})$.
+
+\subsection{Integración del Filtro Pasabanda}
+El acoplamiento en corriente alterna y el filtrado pasabanda se integraron directamente sobre la etapa restadora $U_3$ eligiendo las impedancias de la siguiente manera:
+\begin{align}
+    Z_1 &= R_1, \qquad Z_2 = R_2 \\
+    Z_3 &= R_3 + \frac{1}{s C_3} = \frac{R_3 C_3 s + 1}{s C_3} \\
+    Z_4 &= R_4 \parallel \frac{1}{s C_4} = \frac{R_4}{R_4 C_4 s + 1}
+\end{align}
+
+Al sustituir estas expresiones en~\eqref{eq:ai_general}, resulta la función de transferencia completa del bloque amplificador-filtro:
+\begin{equation}
+    F(s) = \left(1 + 2\frac{R_2}{R_1}\right)\frac{R_4 C_3 s}{(R_3 C_3 s + 1)(R_4 C_4 s + 1)}
+    \label{eq:ft_completa}
+\end{equation}
+
+De~\eqref{eq:ft_completa} se desprenden las tres singularidades que determinan la respuesta en frecuencia:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Cero en el origen ($s = 0$):} aportado por el capacitor $C_3$ en serie, garantiza ganancia nula en CC (acoplamiento en CA que bloquea derivas galvánicas y el offset de $U_1$ y $U_2$) e impone una pendiente inicial de $+20\,\mathrm{dB/d\acute{e}cada}$.
+    \item \textbf{Polo inferior ($p_3 = \frac{1}{R_3 C_3}$):} aplana la ganancia al entrar en la banda pasante y fija la frecuencia de corte inferior $f_L$.
+    \item \textbf{Polo superior ($p_4 = \frac{1}{R_4 C_4}$):} introduce la atenuación de $-20\,\mathrm{dB/d\acute{e}cada}$ en alta frecuencia y fija la frecuencia de corte superior $f_H$.
+\end{itemize}
+
+Para conservar el rechazo en modo común en todo el espectro, ambas ramas del restador $U_3$ se construyen idénticas (mismo par $R_3 - C_3$ serie y $R_4 \parallel C_4$ paralelo).
+
+\section{Respuesta en Frecuencia y Dimensionamiento de Componentes}
+
+\subsection{Ubicación de Polos en el Diagrama de Bode}
+Dado que los polos $p_3$ y $p_4$ son de primer orden, las asíntotas fuera de banda poseen pendientes de $\pm 20\,\mathrm{dB/d\acute{e}cada}$. A partir de los límites especificados ($f_{\mathrm{LOW}} = 0{,}05\Hz \Rightarrow \omega_{\mathrm{LOW}} \approx 0{,}314\,\mathrm{rad/s}$ y $f_{\mathrm{HIGH}} = 100\Hz \Rightarrow \omega_{\mathrm{HIGH}} \approx 628{,}3\,\mathrm{rad/s}$), se emplea la ecuación de la recta en escala logarítmica para calcular el desplazamiento correspondiente a una variación de $3\,\mathrm{dB}$:
+\begin{equation}
+    \Delta(\log_{10}\omega) = \frac{3\,\mathrm{dB}}{20\,\mathrm{dB/d\acute{e}cada}} = 0{,}15\,\mathrm{d\acute{e}cadas}
+\end{equation}
+
+Aplicando dicho corrimiento respecto de los extremos de banda:
+\begin{align}
+    p_3 &= 10^{\log_{10}(0{,}314) + 0{,}15} \approx 0{,}4467\,\mathrm{rad/s} \Rightarrow f_3 = \frac{p_3}{2\pi} \approx 0{,}07\Hz \\
+    p_4 &= 10^{\log_{10}(628{,}3) - 0{,}15} \approx 447{,}27\,\mathrm{rad/s} \Rightarrow f_4 = \frac{p_4}{2\pi} \approx 71{,}18\Hz
+\end{align}
+Esta banda pasante ($0{,}07\Hz$ a $71{,}18\Hz$) preserva la morfología del complejo QRS, las ondas P y T, rechaza las derivas de continua y mejora la atenuación del ruido de alta frecuencia.
+
+\subsection{Cálculo de la Red de Filtrado ($R_3, C_3, R_4, C_4$)}
+Se fija un valor comercial para el capacitor del polo superior $C_4 = 22\nF$ (poliéster o mica, por su estabilidad térmica) y se despeja $R_4$ de $p_4 = 1/(R_4 C_4)$:
+\begin{equation}
+    R_4 = \frac{1}{p_4 \cdot C_4} = \frac{1}{447{,}27 \cdot 22\times 10^{-9}} \approx 101{,}6\kohm \rightarrow 100\kohm
+\end{equation}
+
+Para que el restador $U_3$ presente ganancia unitaria en banda pasante ($R_4/R_3 = 1$) y facilitar el apareamiento con resistores del mismo lote, se adopta $R_3 = R_4 = 100\kohm$. Dado que $p_4/p_3 \approx 1000$, se obtiene $C_3 = 1000\,C_4$:
+\begin{equation}
+    C_3 = \frac{1}{p_3 \cdot R_3} = \frac{1}{0{,}4467 \cdot 100\times 10^{3}} \approx 22{,}38\uF \rightarrow 22\uF
+\end{equation}
+
+Con los valores comerciales adoptados ($100\kohm$, $22\uF$ y $22\nF$), los polos teóricos efectivos resultan en $f_{3,\mathrm{real}} = 0{,}072\Hz$ y $f_{4,\mathrm{real}} = 72{,}3\Hz$.
+
+\subsection{Cálculo de la Ganancia ($R_1, R_2$ y Etapa $U_4$)}
+Con $R_3 = R_4$, la expresión~\eqref{eq:ft_completa} adopta la forma canónica de Bode:
+\begin{equation}
+    F(s) = \underbrace{\left(1 + 2\frac{R_2}{R_1}\right)(R_3 C_3)}_{K} \cdot \frac{s}{(R_3 C_3 s + 1)(R_4 C_4 s + 1)}
+    \label{eq:bode_canonica}
+\end{equation}
+
+Fijando la constante de diseño $K = 100$ para la primera sección y sabiendo que $R_3 C_3 = 1/p_3 = 2{,}238\s$, se despeja la relación resistiva de la etapa diferencial de entrada:
+\begin{align}
+    100 &= \left(1 + 2\frac{R_2}{R_1}\right)\frac{1}{0{,}4467} \\
+    1 + 2\frac{R_2}{R_1} &= 44{,}67 \implies \frac{R_2}{R_1} = 21{,}835
+\end{align}
+
+Adoptando $R_2 = 100\kohm$ por homogeneidad constructiva:
+\begin{equation}
+    R_1 = \frac{100\kohm}{21{,}835} \approx 4{,}58\kohm
+\end{equation}
+
+Al no corresponder $4{,}58\kohm$ a la serie comercial E12/E24, se implementa mediante un resistor fijo en serie con un trimpot multivuelta para ajuste fino. En banda pasante ($p_3 \ll \omega \ll p_4$), el bloque $U_1$--$U_3$ aporta una ganancia plana de $A_{v1} = 1 + 2(R_2/R_1) = 44{,}67$ ($\approx 33\,\mathrm{dB}$); el remanente necesario para alcanzar los $60\,\mathrm{dB}$ ($1000\,\mathrm{V/V}$) globales y absorber las tolerancias reales se ajusta mediante la cuarta etapa del TL084 ($U_4$) con un trimpot $R_7 = 10\kohm$.
+
+\subsection{Lista de Componentes y Criterios Constructivos}
+La Tabla~\ref{tab:componentes} resume los componentes finales seleccionados. Todos los resistores empleados son de película metálica al $1\%$ de tolerancia, prestando especial atención al apareamiento de los pares $R_3$ y $R_4$, ya que un desbalance en el puente de $U_3$ degrada directamente el RRMC. Antes del montaje definitivo se verifica con óhmetro el valor de $R_1$.
+
+\begin{table}[htbp]
+\centering
+\caption{Lista de componentes finales del amplificador de ECG.}
+\label{tab:componentes}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\columnwidth}{@{}lllX@{}}
+\toprule
+\textbf{Comp.} & \textbf{Tipo} & \textbf{Valor} & \textbf{Función} \\ \midrule
+$U_1$--$U_4$ & IC BiFET & TL084 & AI ($U_1$--$U_3$) y salida ($U_4$) \\
+$R_{1\text{fijo}}$ & Metal 1\% & $2\times 2{,}2\kohm$ & Ganancia diferencial etapa 1 \\
+$R_{1\text{var}}$ & Trimpot & $1\kohm$ & Ajuste ganancia etapa 1 \\
+$R_2$ & Metal 1\% & $100\kohm$ & Simetría lazo diferencial \\
+$R_3$ & Metal 1\% & $100\kohm$ & Polo inferior $p_3$ (con $C_3$) \\
+$R_4$ & Metal 1\% & $100\kohm$ & Polo superior $p_4$ y RRMC \\
+$R_5$ & Metal 1\% & $100\kohm$ & Realimentación $U_4$ \\
+$R_{7\text{fijo}}$ & Metal 1\% & $1\kohm$ & Ganancia en $U_4$ \\
+$R_{7\text{var}}$ & Trimpot & $10\kohm$ & Ajuste fino en $U_4$ \\
+$C_3$ & Electrolítico & $22\uF$ & Bloqueo CC y polo $f_3$ \\
+$C_4$ & Poliéster & $22\nF$ & Pasa-bajos y polo $f_4$ \\
+$D_1$--$D_4$ & Diodo Si & 1N4148 & Protección de entradas \\ \bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\columnwidth, trim=58mm 72mm 156mm 47mm, clip]{imagenes/pcbTP3.pdf}\\[2pt]
+    {\footnotesize (a) Protección, etapa diferencial ($U_{1\text{A}}, U_{1\text{B}}$) y red $C_3$--$R_3$.}\\[6pt]
+    \includegraphics[width=0.82\columnwidth, trim=141mm 72mm 82mm 47mm, clip]{imagenes/pcbTP3.pdf}\\[2pt]
+    {\footnotesize (b) Restador pasabanda ($U_{1\text{C}}$) y etapa de ganancia final ($U_{1\text{D}}$).}
+    \caption{Esquemático eléctrico completo del amplificador de ECG.}
+    \label{fig:esquematico_ecg}
+\end{figure}
+
+\section{Simulación en LTspice}
+Antes de la implementación en laboratorio, se modeló el circuito completo en LTspice utilizando el macromodelo del TL084 y los valores comerciales calculados en la Tabla~\ref{tab:componentes}, a fin de verificar la respuesta frecuencial y el comportamiento temporal frente a señales diferenciales y de modo común.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\columnwidth, trim=10mm 30mm 132mm 30mm, clip]{imagenes/esquematico_simu.pdf}\\[2pt]
+    {\footnotesize (a) Fuente de excitación, protección, etapa diferencial y acoplamiento CA ($C_1, C_2, R_4, R_5$).}\\[6pt]
+    \includegraphics[width=0.75\columnwidth, trim=160mm 30mm 15mm 30mm, clip]{imagenes/esquematico_simu.pdf}\\[2pt]
+    {\footnotesize (b) Etapa restadora pasabanda, amplificador de salida y alimentación ($\pm 15\text{ V}$).}
+    \caption{Esquemático implementado para la simulación en LTspice.}
+    \label{fig:esquematico_ltspice}
+\end{figure}
+
+\subsection{Análisis en Frecuencia (.ac)}
+Se ejecutó un barrido en alterna (\texttt{.ac dec}) desde $10\,\mathrm{mHz}$ hasta $10\,\mathrm{kHz}$ para relevar la magnitud y fase de la función de transferencia. En la Fig.~\ref{fig:ltspice_bode} se presenta el diagrama de Bode simulado, donde se contrasta la ganancia en banda pasante ($60\,\mathrm{dB}$) y la frecuencia de corte a $-3\,\mathrm{dB}$ de $72{,}3\Hz$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/bode_simu.png}
+    \caption{Respuesta en frecuencia obtenida mediante simulación AC en LTspice.}
+    \label{fig:ltspice_bode}
+\end{figure}
+
+Como se puede observar la ganancia en la banda pasante es de $60\mathrm{dB}$ y su frecuencia de corte está aproximadamente en $72\mathrm{dB}$.
+
+\subsection{Análisis Transitorio (.tran)}
+Se simuló la respuesta temporal (\texttt{.tran}) inyectando una señal diferencial senoidal de $10\mathrm{mV}_{pp}$ a $25\Hz$:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/salida_simu.png}
+    \caption{Respuesta temporal simulada en LTspice a frecuencia central.}
+    \label{fig:ltspice_tran}
+\end{figure}
+
+\section{Desarrollo Experimental y Mediciones}
+
+\subsection{Calibración de Ganancia y Análisis de Offset}
+Con el circuito energizado se inyectó una señal diferencial senoidal de $1\,\mathrm{mV}_{pp}$  a $25\Hz$ y se reguló el trimpot $R_7$ de la etapa $U_4$ hasta obtener una salida sin distorsión de $1\,\mathrm{V}_{pp}$, verificando así la ganancia de diseño de $60\,\mathrm{dB}$. 
+
+\todo[inline]{ verificar senal de entrada, y de salida}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/calibrado.jpg}
+    \caption{Tension de salida de $1\mathrm{V}_{pp}$.}
+    \label{fig:calibracion}
+\end{figure}
+
+\subsection{Medición y Análisis del RRMC}
+Para cuantificar la capacidad de rechazo en modo común se realizaron dos mediciones a frecuencia de banda media:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Ganancia en modo común ($A_{mc}$):} se unieron ambas entradas ($e_1 = e_2 = V_{mc}$) aplicando una señal elevada (por ejemplo, $V_{mc} = 1\,\mathrm{V}_{pp}$) y se midió la tensión residual $V_{o,mc}$ a la salida:
+    \begin{equation}
+        A_{mc} = \frac{V_{o,mc}}{V_{mc}}
+        \label{eq:amc}
+    \end{equation}
+    \item \textbf{Ganancia en modo diferencial ($A_{md}$):} se inyectó una señal diferencial conocida ($V_{md} = 10\,\mathrm{mV}_{pp}$) y se midió la salida correspondiente $V_{o,md}$:
+    \begin{equation}
+        A_{md} = \frac{V_{o,md}}{V_{md}}
+        \label{eq:amd}
+    \end{equation}
+\end{enumerate}
+
+A partir de ambos cocientes se calcula la relación de rechazo en modo común en decibeles:
+\begin{equation}
+    \mathrm{RRMC}_{\mathrm{dB}} = 20\log_{10}\left(\frac{A_{md}}{A_{mc}}\right)
+    \label{eq:rrmc}
+\end{equation}
+
+\todo[inline]{Reemplazar con los valores numéricos medidos en laboratorio en~\eqref{eq:amc}--\eqref{eq:rrmc}. Como referencia de diseño discreto al $1\%$, una salida de $V_{o,mc} = 75\mV$ para $V_{mc} = 1\V$ ($A_{mc} = 0{,}075$) y $V_{o,md} = 10{,}5\V$ para $V_{md} = 10\mV$ ($A_{md} = 1050$) arroja $\mathrm{RRMC} = 20\log_{10}(14000) \approx 83\,\mathrm{dB}$.}
+
+\todo[inline]{Poner conclusion de RRMC}
+
+En términos de relación señal-ruido, esto implica que una interferencia severa de red de $XXX\,\mathrm{mV}_{pp}$ en modo común queda atenuada a menos de $XXX\,\mathrm{mV}_{pp}$ a la salida, permitiendo distinguir con claridad un complejo QRS amplificado de $1\,\mathrm{V}_{pp}$.
+
+\todo[inline]{Valores de las mediciones}
+
+\subsection{Medición de la Respuesta en Frecuencia (Ancho de Banda)}
+Para relevar el ancho de banda real se aplicó una señal diferencial constante de $XXX\,\mathrm{mV}_{pp}$ y se realizó un barrido discreto desde $1\Hz$ hasta $2\,\mathrm{kHz}$, registrando $V_{\mathrm{out}}$ y calculando $G = V_{\mathrm{out}}/V_{\mathrm{in}}$ en cada punto (Tabla~\ref{tab:bode_exp}). Tomando como referencia la ganancia central en $25\Hz$, se identifican las frecuencias de corte $f_L$ y $f_H$ en los puntos de atenuación de $-3\,\mathrm{dB}$ ($0{,}707\,G_{25\Hz}$).
+
+\begin{table}[H]
+\centering
+\caption{Barrido experimental en frecuencia ($V_{\mathrm{in}} = 10\,\mathrm{mV}_{pp}$).}
+\label{tab:bode_exp}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$f\,[\Hz]$ & $V_{\mathrm{in}}\,[\mathrm{mV}_{pp}]$ & $V_{\mathrm{out}}\,[\mathrm{V}_{pp}]$ & $G\,[\mathrm{V/V}]$ & $G\,[\mathrm{dB}]$ \\ \midrule
+$1$    & --- & --- & --- & --- \\
+$2$    & --- & --- & --- & --- \\
+$5$    & --- & --- & --- & --- \\
+$10$   & --- & --- & --- & --- \\
+$20$   & --- & --- & --- & --- \\
+$25$   & --- & --- & --- & --- \\
+$50$   & --- & --- & --- & --- \\
+$75$   & --- & --- & --- & --- \\
+$100$  & --- & --- & --- & --- \\
+$125$  & --- & --- & --- & --- \\
+$150$  & --- & --- & --- & --- \\
+$200$  & --- & --- & --- & --- \\
+$300$  & --- & --- & --- & --- \\
+$500$  & --- & --- & --- & --- \\
+$700$  & --- & --- & --- & --- \\
+$1000$ & --- & --- & --- & --- \\
+$1500$ & --- & --- & --- & --- \\
+$2000$ & --- & --- & --- & --- \\ \bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \missingfigure[figwidth=0.95\columnwidth]{Diagrama de Bode experimental graficado a partir de la Tabla~\ref{tab:bode_exp} superpuesto con la simulación}
+    \caption{Respuesta en frecuencia experimental y comparación con la curva simulada.}
+    \label{fig:bode_exp}
+\end{figure}
+
+\subsection{Validación Funcional con Generador ECG }
+Como verificación del sistema se utilizó el generador de señal ECG $N^\circ 3$ disponible en el pañol del laboratorio.
+
+El generador se configuró en modo \textbf{QRS Normal -- Adulto -- $120\,\mathrm{bpm}$ -- $1\,\mathrm{mV}_{pp}$}. Al conectar su salida diferencial al amplificador, se visualizó en el osciloscopio una señal cardíaca limpia, distinguiéndose claramente la onda~P, el pico pronunciado del complejo~QRS y la onda~T.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/generador.jpg}
+    \caption{Generador ECG $N^\circ 3$}
+    \label{fig:ECG}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{imagenes/ECG.jpg}
+    \caption{Señal ECG reconstruida a la salida del amplificador a partir del simulador.}
+    \label{fig:osc_ecg_virtual}
+\end{figure}
+
+\section{Conclusiones}
+Se diseñó, simuló y caracterizó un amplificador de instrumentación para señales ECG basado en el circuito integrado BiFET TL084, integrando el filtrado pasabanda y el acople en alterna directamente sobre las impedancias de la etapa restadora. La elección de una etapa de entrada JFET permitió garantizar una impedancia de entrada superior al requisito de $5\Mohm$ y corrientes de polarización despreciables, mientras que la integración del cero en el origen y los polos en $0{,}072\Hz$ y $72{,}3\Hz$ evitó la saturación por derivas de continua y acotó el ruido de alta frecuencia.
+
+\todo[inline]{Cerrar las conclusiones incorporando los valores experimentales finales obtenidos de ganancia en banda media, RRMC en dB, frecuencias de corte medidas $f_L$ y $f_H$, y observaciones sobre la captura de la señal ECG virtual.}
+
+\begin{thebibliography}{3}
+\bibitem{ti_tl084}
+Texas Instruments, \textit{TL08xx FET-Input Operational Amplifiers}, Hoja de datos técnicos, Rev.~U, 2024.
+\bibitem{guia_tp3}
+Cátedra de Electrónica Aplicada II, \textit{Guía de Trabajo Práctico Nro 3: Aplicaciones Lineales de los Amplificadores de Instrumentación y Respuesta en Frecuencia}, UTN-FRC.
+\end{thebibliography}
+
+\end{document}

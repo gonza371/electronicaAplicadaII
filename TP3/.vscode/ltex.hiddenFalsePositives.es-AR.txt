@@ -1,0 +1,1 @@
+{"rule":"MORFOLOGIK_RULE_ES","sentence":"^\\QSu impedancia de entrada del orden de los teraohms y su corriente de polarización de \\E(?:Dummy|Ina|Jimmy-|Dummy-|Maniquí-|Maniquíes-|Atrapa-|Dummy\\+|Dummy's\\+)[0-9]+\\Q evitan caídas de tensión por efecto divisor frente a la impedancia de contacto piel-electrodo e impiden la polarización de los electrodos.\\E$"}
