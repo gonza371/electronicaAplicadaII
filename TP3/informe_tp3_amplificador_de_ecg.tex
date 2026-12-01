@@ -67,7 +67,7 @@ RRMC & $\gg 80\,\mathrm{dB}$ & Supresión de red de $50\Hz$ \\ \bottomrule
 \section{Selección del Operacional y Arquitectura del Circuito}
 
 \subsection{Selección del Amplificador Operacional}
-Se seleccionó la familia BiFET en su versión cuádruple \textbf{TL084}, sus parámetros a tener en cuanta están resumidos en la Tabla~\ref{tab:comparativa_ao}.
+Se seleccionó la familia BiFET en su versión cuádruple \textbf{TL084}, sus parámetros a tener en cuenta están resumidos en la Tabla~\ref{tab:caracteristicas_ao}.
 
 \begin{table}[H]
 \centering
@@ -281,10 +281,9 @@ Se simuló la respuesta temporal (\texttt{.tran}) inyectando una señal diferenc
 
 \section{Desarrollo Experimental y Mediciones}
 
-\subsection{Calibración de Ganancia y Análisis de Offset}
+\subsection{Calibración de Ganancia}
 Con el circuito energizado se inyectó una señal diferencial senoidal de $1\,\mathrm{mV}_{pp}$  a $25\Hz$ y se reguló el trimpot $R_7$ de la etapa $U_4$ hasta obtener una salida sin distorsión de $1\,\mathrm{V}_{pp}$, verificando así la ganancia de diseño de $60\,\mathrm{dB}$. 
 
-\todo[inline]{ verificar senal de entrada, y de salida}
 
 \begin{figure}[H]
     \centering
@@ -298,66 +297,63 @@ Para cuantificar la capacidad de rechazo en modo común se realizaron dos medici
 \begin{enumerate}[leftmargin=*]
     \item \textbf{Ganancia en modo común ($A_{mc}$):} se unieron ambas entradas ($e_1 = e_2 = V_{mc}$) aplicando una señal elevada (por ejemplo, $V_{mc} = 1\,\mathrm{V}_{pp}$) y se midió la tensión residual $V_{o,mc}$ a la salida:
     \begin{equation}
-        A_{mc} = \frac{V_{o,mc}}{V_{mc}}
+        A_{mc} = \frac{V_{o,mc}}{V_{mc}} = \frac{84\mathrm{mV}_{pp}}{1\mathrm{V}_{pp}} = 0,084
         \label{eq:amc}
     \end{equation}
     \item \textbf{Ganancia en modo diferencial ($A_{md}$):} se inyectó una señal diferencial conocida ($V_{md} = 10\,\mathrm{mV}_{pp}$) y se midió la salida correspondiente $V_{o,md}$:
     \begin{equation}
-        A_{md} = \frac{V_{o,md}}{V_{md}}
+        A_{md} = \frac{V_{o,md}}{V_{md}} = \frac{1\mathrm{V}_{pp}}{1\mathrm{mV}_{pp}} = 1000
         \label{eq:amd}
     \end{equation}
 \end{enumerate}
 
 A partir de ambos cocientes se calcula la relación de rechazo en modo común en decibeles:
 \begin{equation}
-    \mathrm{RRMC}_{\mathrm{dB}} = 20\log_{10}\left(\frac{A_{md}}{A_{mc}}\right)
+    \mathrm{RRMC}_{\mathrm{dB}} = 20\log_{10}\left(\frac{A_{md}}{A_{mc}}\right) = 81,5 \mathrm{dB}
     \label{eq:rrmc}
 \end{equation}
 
-\todo[inline]{Reemplazar con los valores numéricos medidos en laboratorio en~\eqref{eq:amc}--\eqref{eq:rrmc}. Como referencia de diseño discreto al $1\%$, una salida de $V_{o,mc} = 75\mV$ para $V_{mc} = 1\V$ ($A_{mc} = 0{,}075$) y $V_{o,md} = 10{,}5\V$ para $V_{md} = 10\mV$ ($A_{md} = 1050$) arroja $\mathrm{RRMC} = 20\log_{10}(14000) \approx 83\,\mathrm{dB}$.}
+Con este valor de RRMC se cumple con el rquesito de $RRMC > 80\mathrm{dB}$ por lo que a la salida esta señal de ruido no afecta a la medición.
 
-\todo[inline]{Poner conclusion de RRMC}
-
-En términos de relación señal-ruido, esto implica que una interferencia severa de red de $XXX\,\mathrm{mV}_{pp}$ en modo común queda atenuada a menos de $XXX\,\mathrm{mV}_{pp}$ a la salida, permitiendo distinguir con claridad un complejo QRS amplificado de $1\,\mathrm{V}_{pp}$.
-
-\todo[inline]{Valores de las mediciones}
 
 \subsection{Medición de la Respuesta en Frecuencia (Ancho de Banda)}
-Para relevar el ancho de banda real se aplicó una señal diferencial constante de $XXX\,\mathrm{mV}_{pp}$ y se realizó un barrido discreto desde $1\Hz$ hasta $2\,\mathrm{kHz}$, registrando $V_{\mathrm{out}}$ y calculando $G = V_{\mathrm{out}}/V_{\mathrm{in}}$ en cada punto (Tabla~\ref{tab:bode_exp}). Tomando como referencia la ganancia central en $25\Hz$, se identifican las frecuencias de corte $f_L$ y $f_H$ en los puntos de atenuación de $-3\,\mathrm{dB}$ ($0{,}707\,G_{25\Hz}$).
+Para relevar el ancho de banda real se aplicó una señal diferencial constante de $10\,\mathrm{mV}_{pp}$ y se realizó un barrido discreto desde $1\Hz$ hasta $2\,\mathrm{kHz}$, registrando $V_{\mathrm{out}}$ y calculando $G = V_{\mathrm{out}}/V_{\mathrm{in}}$ en cada punto (Tabla~\ref{tab:bode_exp}). Tomando como referencia la ganancia central en $25\Hz$, se identifican las frecuencias de corte $f_L$ y $f_H$ en los puntos de atenuación de $-3\,\mathrm{dB}$ ($0{,}707\,G_{25\Hz}$).
 
 \begin{table}[H]
 \centering
 \caption{Barrido experimental en frecuencia ($V_{\mathrm{in}} = 10\,\mathrm{mV}_{pp}$).}
 \label{tab:bode_exp}
 \resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}ccccc@{}}
+\begin{tabular}{@{}cccc@{}}
 \toprule
-$f\,[\Hz]$ & $V_{\mathrm{in}}\,[\mathrm{mV}_{pp}]$ & $V_{\mathrm{out}}\,[\mathrm{V}_{pp}]$ & $G\,[\mathrm{V/V}]$ & $G\,[\mathrm{dB}]$ \\ \midrule
-$1$    & --- & --- & --- & --- \\
-$2$    & --- & --- & --- & --- \\
-$5$    & --- & --- & --- & --- \\
-$10$   & --- & --- & --- & --- \\
-$20$   & --- & --- & --- & --- \\
-$25$   & --- & --- & --- & --- \\
-$50$   & --- & --- & --- & --- \\
-$75$   & --- & --- & --- & --- \\
-$100$  & --- & --- & --- & --- \\
-$125$  & --- & --- & --- & --- \\
-$150$  & --- & --- & --- & --- \\
-$200$  & --- & --- & --- & --- \\
-$300$  & --- & --- & --- & --- \\
-$500$  & --- & --- & --- & --- \\
-$700$  & --- & --- & --- & --- \\
-$1000$ & --- & --- & --- & --- \\
-$1500$ & --- & --- & --- & --- \\
-$2000$ & --- & --- & --- & --- \\ \bottomrule
+$f\,[\mathrm{Hz}]$ & $V_{\mathrm{out}}\,[\mathrm{V}_{pp}]$ & $G\,[\mathrm{V/V}]$ & $G\,[\mathrm{dB}]$ \\ \midrule
+$1$    & 9,40  & 940  & 59,46 \\
+$2$    & 9,36  & 936  & 59,43 \\
+$5$    & 10,00 & 1000 & 60,00 \\
+$10$   & 10,00 & 1000 & 60,00 \\
+$20$   & 10,00 & 1000 & 60,00 \\
+$25$   & 10,00 & 1000 & 60,00 \\
+$50$   & 8,32  & 832  & 58,40 \\
+$75$   & 7,68  & 768  & 57,71 \\
+\textbf{85} & \textbf{7,04} & \textbf{704} & \textbf{56,95} \\
+$100$  & 6,16  & 616  & 55,79 \\
+$125$  & 5,12  & 512  & 54,19 \\
+$150$  & 4,32  & 432  & 52,71 \\
+$200$  & 2,88  & 288  & 49,19 \\
+$300$  & 1,88  & 188  & 45,48 \\
+$500$  & 1,30  & 130  & 42,28 \\
+$700$  & 0,940 & 94,0 & 39,46 \\
+$1000$ & 0,720 & 72,0 & 37,15 \\
+$1500$ & 0,632 & 63,2 & 36,01 \\
+$2000$ & 0,576 & 57,6 & 35,21 \\ \bottomrule
 \end{tabular}%
 }
-\end{table}
 
+\end{table}
+Se puede observar que la frecuencia de corte medida fue de $\simeq85\mathrm{Hz}$ siendo más alta que la ideal, este corrimiento de $\simeq 13\%$ es debido a las tolerancias que tienen las resistencias y capacitores.
 \begin{figure}[H]
     \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Diagrama de Bode experimental graficado a partir de la Tabla~\ref{tab:bode_exp} superpuesto con la simulación}
+    \includegraphics[width=0.5\textwidth]{imagenes/bodetrucho.png}
     \caption{Respuesta en frecuencia experimental y comparación con la curva simulada.}
     \label{fig:bode_exp}
 \end{figure}
@@ -382,10 +378,6 @@ El generador se configuró en modo \textbf{QRS Normal -- Adulto -- $120\,\mathrm
     \label{fig:osc_ecg_virtual}
 \end{figure}
 
-\section{Conclusiones}
-Se diseñó, simuló y caracterizó un amplificador de instrumentación para señales ECG basado en el circuito integrado BiFET TL084, integrando el filtrado pasabanda y el acople en alterna directamente sobre las impedancias de la etapa restadora. La elección de una etapa de entrada JFET permitió garantizar una impedancia de entrada superior al requisito de $5\Mohm$ y corrientes de polarización despreciables, mientras que la integración del cero en el origen y los polos en $0{,}072\Hz$ y $72{,}3\Hz$ evitó la saturación por derivas de continua y acotó el ruido de alta frecuencia.
-
-\todo[inline]{Cerrar las conclusiones incorporando los valores experimentales finales obtenidos de ganancia en banda media, RRMC en dB, frecuencias de corte medidas $f_L$ y $f_H$, y observaciones sobre la captura de la señal ECG virtual.}
 
 \begin{thebibliography}{3}
 \bibitem{ti_tl084}
