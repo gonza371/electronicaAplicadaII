@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.10.3)  30 NOV 2026 15:50
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.10.3)  1 DEC 2026 15:40
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -827,28 +827,28 @@ LaTeX Info: Redefining \% on input line 11.
 )
 \openout1 = `informe_tp3_amplificador_de_ecg.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 11.
-LaTeX Font Info:    ... okay on input line 11.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 20.
+LaTeX Font Info:    ... okay on input line 20.
 
 -- Lines per column: 58 (exact).
-LaTeX Info: Redefining \. on input line 11.
-LaTeX Info: Redefining \% on input line 11.
+LaTeX Info: Redefining \. on input line 20.
+LaTeX Info: Redefining \% on input line 20.
 (C:\Users\manul\AppData\Local\Programs\Paquete_Latex\tex/context/base/mkii\supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count346
@@ -870,188 +870,186 @@ File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
 ))
 Package pgfplots notification 'compat/show suggested version=true': document has been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
-Package hyperref Info: Link coloring ON on input line 11.
+Package hyperref Info: Link coloring ON on input line 20.
 (c:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP3\build\informe_tp3_amplificador_de_ecg.out) (c:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP3\build\informe_tp3_amplificador_de_ecg.out)
 \@outlinefile=\write4
 \openout4 = `informe_tp3_amplificador_de_ecg.out'.
 
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
-LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line 24.
+LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line 33.
  (C:\Users\manul\AppData\Local\Programs\Paquete_Latex\tex/latex/psnfss\ot1ztmcm.fd
 File: ot1ztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line 24.
+LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line 33.
  (C:\Users\manul\AppData\Local\Programs\Paquete_Latex\tex/latex/psnfss\omlztmcm.fd
 File: omlztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line 24.
+LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line 33.
  (C:\Users\manul\AppData\Local\Programs\Paquete_Latex\tex/latex/psnfss\omsztmcm.fd
 File: omsztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line 24.
+LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line 33.
  (C:\Users\manul\AppData\Local\Programs\Paquete_Latex\tex/latex/psnfss\omxztmcm.fd
 File: omxztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/ztmcm.
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 24.
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 33.
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <6> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 24.
-<imagenes/electro.png, id=86, 501.875pt x 495.8525pt>
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 33.
+<imagenes/electro.png, id=82, 501.875pt x 495.8525pt>
 File: imagenes/electro.png Graphic file (type png)
 <use imagenes/electro.png>
-Package pdftex.def Info: imagenes/electro.png  used on input line 35.
+Package pdftex.def Info: imagenes/electro.png  used on input line 44.
 (pdftex.def)             Requested size: 206.39685pt x 203.92125pt.
-
-Underfull \vbox (badness 10000) has occurred while \output is active []
-
-
-
-LaTeX Warning: Reference `tab:comparativa_ao' on page 1 undefined on input line 70.
-
-[1{C:/Users/manul/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/enc/dvips/base/8r.enc}
+ [1{C:/Users/manul/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/enc/dvips/base/8r.enc}
 
 
  <./imagenes/electro.png>]
-<imagenes/amp-inst.png, id=106, 455.45157pt x 372.64218pt>
+<imagenes/amp-inst.png, id=103, 455.45157pt x 372.64218pt>
 File: imagenes/amp-inst.png Graphic file (type png)
 <use imagenes/amp-inst.png>
-Package pdftex.def Info: imagenes/amp-inst.png  used on input line 98.
+Package pdftex.def Info: imagenes/amp-inst.png  used on input line 107.
 (pdftex.def)             Requested size: 242.52063pt x 198.42624pt.
  [2 <./imagenes/amp-inst.png>]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 177.
+(hyperref)                removing `math shift' on input line 186.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 177.
+(hyperref)                removing `subscript' on input line 186.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 177.
+(hyperref)                removing `subscript' on input line 186.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 177.
+(hyperref)                removing `subscript' on input line 186.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 177.
+(hyperref)                removing `subscript' on input line 186.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 177.
+(hyperref)                removing `math shift' on input line 186.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 190.
+(hyperref)                removing `math shift' on input line 199.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 190.
+(hyperref)                removing `subscript' on input line 199.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 190.
+(hyperref)                removing `subscript' on input line 199.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 190.
+(hyperref)                removing `math shift' on input line 199.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 190.
+(hyperref)                removing `math shift' on input line 199.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `subscript' on input line 190.
+(hyperref)                removing `subscript' on input line 199.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 190.
+(hyperref)                removing `math shift' on input line 199.
 
-<imagenes/pcbTP3.pdf, id=134, 845.0531pt x 597.52838pt>
+<imagenes/pcbTP3.pdf, id=131, 845.0531pt x 597.52838pt>
 File: imagenes/pcbTP3.pdf Graphic file (type pdf)
 <use imagenes/pcbTP3.pdf>
-Package pdftex.def Info: imagenes/pcbTP3.pdf  used on input line 239.
+Package pdftex.def Info: imagenes/pcbTP3.pdf  used on input line 248.
 (pdftex.def)             Requested size: 231.83954pt x 254.20653pt.
 File: imagenes/pcbTP3.pdf Graphic file (type pdf)
 <use imagenes/pcbTP3.pdf>
-Package pdftex.def Info: imagenes/pcbTP3.pdf  used on input line 241.
+Package pdftex.def Info: imagenes/pcbTP3.pdf  used on input line 250.
 (pdftex.def)             Requested size: 206.64185pt x 254.1354pt.
 [3]
-Overfull \vbox (25.75584pt too high) has occurred while \output is active []
+Overfull \vbox (17.95573pt too high) has occurred while \output is active []
 
+<imagenes/placa.jpeg, id=153, 569.87906pt x 480.29437pt>
+File: imagenes/placa.jpeg Graphic file (type jpg)
+<use imagenes/placa.jpeg>
+Package pdftex.def Info: imagenes/placa.jpeg  used on input line 258.
+(pdftex.def)             Requested size: 232.19843pt x 195.69073pt.
 
 
 pdfTeX warning: pdflatex (file ./imagenes/esquematico_simu.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<imagenes/esquematico_simu.pdf, id=157, 845.07724pt x 597.55246pt>
+<imagenes/esquematico_simu.pdf, id=155, 845.07724pt x 597.55246pt>
 File: imagenes/esquematico_simu.pdf Graphic file (type pdf)
 <use imagenes/esquematico_simu.pdf>
-Package pdftex.def Info: imagenes/esquematico_simu.pdf  used on input line 252.
-(pdftex.def)             Requested size: 239.39923pt x 231.67986pt.
+Package pdftex.def Info: imagenes/esquematico_simu.pdf  used on input line 269.
+(pdftex.def)             Requested size: 239.39923pt x 239.41077pt.
 File: imagenes/esquematico_simu.pdf Graphic file (type pdf)
 <use imagenes/esquematico_simu.pdf>
-Package pdftex.def Info: imagenes/esquematico_simu.pdf  used on input line 254.
-(pdftex.def)             Requested size: 189.0pt x 232.38326pt.
-LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 261.
-(C:\Users\manul\AppData\Local\Programs\Paquete_Latex\tex/latex/psnfss\ot1pcr.fd
+Package pdftex.def Info: imagenes/esquematico_simu.pdf  used on input line 278.
+(pdftex.def)             Requested size: 189.0pt x 242.30904pt.
+[4 <./imagenes/placa.jpeg> <./imagenes/pcbTP3.pdf> <./imagenes/esquematico_simu.pdf>]
+LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 284.
+ (C:\Users\manul\AppData\Local\Programs\Paquete_Latex\tex/latex/psnfss\ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
-) [4 <./imagenes/pcbTP3.pdf> <./imagenes/esquematico_simu.pdf>]
-<imagenes/bode_simu.png, id=411, 558.28575pt x 473.97075pt>
+)
+<imagenes/bode_simu.png, id=407, 558.28575pt x 473.97075pt>
 File: imagenes/bode_simu.png Graphic file (type png)
 <use imagenes/bode_simu.png>
-Package pdftex.def Info: imagenes/bode_simu.png  used on input line 265.
+Package pdftex.def Info: imagenes/bode_simu.png  used on input line 288.
 (pdftex.def)             Requested size: 258.0pt x 219.03445pt.
 
-Overfull \hbox (6.0pt too wide) in paragraph at lines 265--266
+Overfull \hbox (6.0pt too wide) in paragraph at lines 288--289
  [][] 
  []
 
-<imagenes/salida_simu.png, id=412, 567.3195pt x 478.78876pt>
+<imagenes/salida_simu.png, id=408, 567.3195pt x 478.78876pt>
 File: imagenes/salida_simu.png Graphic file (type png)
 <use imagenes/salida_simu.png>
-Package pdftex.def Info: imagenes/salida_simu.png  used on input line 277.
+Package pdftex.def Info: imagenes/salida_simu.png  used on input line 300.
 (pdftex.def)             Requested size: 258.0pt x 217.73964pt.
 
-Overfull \hbox (6.0pt too wide) in paragraph at lines 277--278
+Overfull \hbox (6.0pt too wide) in paragraph at lines 300--301
  [][] 
  []
 
-Package hyperref Info: bookmark level for unknown todo defaults to 0 on input line 287.
-<imagenes/calibrado.jpg, id=413, 714.41907pt x 539.76656pt>
+<imagenes/calibrado.jpg, id=409, 714.41907pt x 539.76656pt>
 File: imagenes/calibrado.jpg Graphic file (type jpg)
 <use imagenes/calibrado.jpg>
-Package pdftex.def Info: imagenes/calibrado.jpg  used on input line 291.
+Package pdftex.def Info: imagenes/calibrado.jpg  used on input line 313.
 (pdftex.def)             Requested size: 258.0pt x 194.9253pt.
 
-Overfull \hbox (6.0pt too wide) in paragraph at lines 291--292
+Overfull \hbox (6.0pt too wide) in paragraph at lines 313--314
  [][] 
  []
 
 [5 <./imagenes/bode_simu.png> <./imagenes/salida_simu.png> <./imagenes/calibrado.jpg>]
-<imagenes/generador.jpg, id=435, 847.66687pt x 511.9125pt>
+<imagenes/bodetrucho.jpeg, id=424, 2011.515pt x 1132.23pt>
+File: imagenes/bodetrucho.jpeg Graphic file (type jpg)
+<use imagenes/bodetrucho.jpeg>
+Package pdftex.def Info: imagenes/bodetrucho.jpeg  used on input line 381.
+(pdftex.def)             Requested size: 258.0pt x 145.20827pt.
+
+Overfull \hbox (6.0pt too wide) in paragraph at lines 381--382
+ [][] 
+ []
+
+<imagenes/generador.jpg, id=425, 757.32938pt x 394.47375pt>
 File: imagenes/generador.jpg Graphic file (type jpg)
 <use imagenes/generador.jpg>
-Package pdftex.def Info: imagenes/generador.jpg  used on input line 372.
-(pdftex.def)             Requested size: 258.0pt x 155.80891pt.
-
-Overfull \hbox (6.0pt too wide) in paragraph at lines 372--373
- [][] 
- []
-
-<imagenes/ECG.jpg, id=436, 642.90187pt x 486.31688pt>
+Package pdftex.def Info: imagenes/generador.jpg  used on input line 393.
+(pdftex.def)             Requested size: 180.60315pt x 94.06769pt.
+<imagenes/ECG.jpg, id=426, 642.90187pt x 486.31688pt>
 File: imagenes/ECG.jpg Graphic file (type jpg)
 <use imagenes/ECG.jpg>
-Package pdftex.def Info: imagenes/ECG.jpg  used on input line 380.
-(pdftex.def)             Requested size: 258.0pt x 195.16888pt.
-
-Overfull \hbox (6.0pt too wide) in paragraph at lines 380--381
- [][] 
- []
-
-[6 <./imagenes/generador.jpg> <./imagenes/ECG.jpg>] (c:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP3\build\informe_tp3_amplificador_de_ecg.aux
+Package pdftex.def Info: imagenes/ECG.jpg  used on input line 401.
+(pdftex.def)             Requested size: 232.19843pt x 175.64532pt.
+[6 <./imagenes/bodetrucho.jpeg> <./imagenes/generador.jpg> <./imagenes/ECG.jpg>] (c:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP3\build\informe_tp3_amplificador_de_ecg.aux
 LaTeX Info: Redefining \. on input line 11.
 LaTeX Info: Redefining \% on input line 11.
 )
@@ -1059,25 +1057,21 @@ LaTeX Info: Redefining \% on input line 11.
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-04>
  ***********
-
-
-LaTeX Warning: There were undefined references.
-
 Package rerunfilecheck Info: File `informe_tp3_amplificador_de_ecg.out' has not changed.
-(rerunfilecheck)             Checksum: 816A50EEEFFDBDC169FC3D39662232D4;4973.
+(rerunfilecheck)             Checksum: 7DF9AB0D55FA4C61561517E445B03C20;4749.
  ) 
 Here is how much of TeX's memory you used:
- 53405 strings out of 474486
- 1373203 string characters out of 5740472
- 2116066 words of memory out of 5000000
- 74931 multiletter control sequences out of 15000+600000
- 628795 words of font info for 176 fonts, out of 8000000 for 9000
+ 53329 strings out of 474486
+ 1371462 string characters out of 5740472
+ 2115944 words of memory out of 5000000
+ 74863 multiletter control sequences out of 15000+600000
+ 633400 words of font info for 184 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,14n,107p,815b,858s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,14n,107p,815b,609s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/symbol/usyr.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/symbol/usyr.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/times/utmb8a.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/times/utmr8a.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "c:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP3\build\informe_tp3_amplificador_de_ecg.pdf" (6 pages, 1063720 bytes).
+Output written on "c:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP3\build\informe_tp3_amplificador_de_ecg.pdf" (6 pages, 1525402 bytes).
 PDF statistics:
- 513 PDF objects out of 1000 (max. 8388607)
- 76 named destinations out of 1000 (max. 500000)
- 242 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 504 PDF objects out of 1000 (max. 8388607)
+ 72 named destinations out of 1000 (max. 500000)
+ 244 words of extra memory for PDF output out of 10000 (max. 10000000)
 

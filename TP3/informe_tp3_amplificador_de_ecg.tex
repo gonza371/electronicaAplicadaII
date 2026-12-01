@@ -8,6 +8,15 @@
 \materia{Electrónica Aplicada II}
 \comision{4R2}
 
+% 1. Evita que LaTeX estire los huecos entre títulos, párrafos y figuras
+\raggedbottom
+
+% 2. Achica el aire fijo arriba y abajo de figuras/tablas
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}    % Figuras [H] o [h] en medio del texto
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt} % Figuras [t] o [b] en bordes de columna
+\setlength{\abovecaptionskip}{4pt}                % Espacio entre la imagen y su caption
+\setlength{\belowcaptionskip}{2pt}                % Espacio debajo del caption
+
 \begin{document}
 
 \maketitle
@@ -244,17 +253,31 @@ $D_1$--$D_4$ & Diodo Si & 1N4148 & Protección de entradas \\ \bottomrule
     \label{fig:esquematico_ecg}
 \end{figure}
 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.45\textwidth]{imagenes/placa.jpeg}
+    \caption{Vista superior del prototipo final del amplificador de ECG armado sobre PCB.}
+    \label{fig:plaquita}
+\end{figure}
+
+
 \section{Simulación en LTspice}
 Antes de la implementación en laboratorio, se modeló el circuito completo en LTspice utilizando el macromodelo del TL084 y los valores comerciales calculados en la Tabla~\ref{tab:componentes}, a fin de verificar la respuesta frecuencial y el comportamiento temporal frente a señales diferenciales y de modo común.
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.95\columnwidth, trim=10mm 30mm 132mm 30mm, clip]{imagenes/esquematico_simu.pdf}\\[2pt]
-    {\footnotesize (a) Fuente de excitación, protección, etapa diferencial y acoplamiento CA ($C_1, C_2, R_4, R_5$).}\\[6pt]
-    \includegraphics[width=0.75\columnwidth, trim=160mm 30mm 15mm 30mm, clip]{imagenes/esquematico_simu.pdf}\\[2pt]
-    {\footnotesize (b) Etapa restadora pasabanda, amplificador de salida y alimentación ($\pm 15\text{ V}$).}
+    \includegraphics[width=0.95\columnwidth, trim=15mm 30mm 132mm 30mm, clip]{imagenes/esquematico_simu.pdf}\\[2pt]
+    {\footnotesize (a) Fuente de excitación, protección, etapa diferencial y acoplamiento CA ($C_1, C_2, R_4, R_5$).}
     \caption{Esquemático implementado para la simulación en LTspice.}
     \label{fig:esquematico_ltspice}
+\end{figure}
+
+\begin{figure}[H]
+    \ContinuedFloat
+    \centering
+    \includegraphics[width=0.75\columnwidth, trim=165mm 30mm 15mm 30mm, clip]{imagenes/esquematico_simu.pdf}\\[2pt]
+    {\footnotesize (b) Etapa restadora pasabanda, amplificador de salida y alimentación ($\pm 15\text{ V}$).}
+    \caption{Esquemático implementado para la simulación en LTspice (continuación).}
 \end{figure}
 
 \subsection{Análisis en Frecuencia (.ac)}
@@ -317,43 +340,45 @@ Con este valor de RRMC se cumple con el rquesito de $RRMC > 80\mathrm{dB}$ por l
 
 
 \subsection{Medición de la Respuesta en Frecuencia (Ancho de Banda)}
-Para relevar el ancho de banda real se aplicó una señal diferencial constante de $10\,\mathrm{mV}_{pp}$ y se realizó un barrido discreto desde $1\Hz$ hasta $2\,\mathrm{kHz}$, registrando $V_{\mathrm{out}}$ y calculando $G = V_{\mathrm{out}}/V_{\mathrm{in}}$ en cada punto (Tabla~\ref{tab:bode_exp}). Tomando como referencia la ganancia central en $25\Hz$, se identifican las frecuencias de corte $f_L$ y $f_H$ en los puntos de atenuación de $-3\,\mathrm{dB}$ ($0{,}707\,G_{25\Hz}$).
+Para relevar el ancho de banda real se aplicó una señal diferencial constante de $10\,\mathrm{mV}_{pp}$ y se realizó un barrido discreto desde $1\Hz$ hasta $2\,\mathrm{kHz}$, registrando $V_{\mathrm{out}}$ y calculando $G = V_{\mathrm{out}}/V_{\mathrm{in}}$ en cada punto (Tabla~\ref{tab:barrido_frecuencia}). Tomando como referencia la ganancia central en $25\Hz$, se identifican las frecuencias de corte $f_L$ y $f_H$ en los puntos de atenuación de $-3\,\mathrm{dB}$ ($0{,}707\,G_{25\Hz}$).
 
 \begin{table}[H]
-\centering
-\caption{Barrido experimental en frecuencia ($V_{\mathrm{in}} = 10\,\mathrm{mV}_{pp}$).}
-\label{tab:bode_exp}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}cccc@{}}
-\toprule
-$f\,[\mathrm{Hz}]$ & $V_{\mathrm{out}}\,[\mathrm{V}_{pp}]$ & $G\,[\mathrm{V/V}]$ & $G\,[\mathrm{dB}]$ \\ \midrule
-$1$    & 9,40  & 940  & 59,46 \\
-$2$    & 9,36  & 936  & 59,43 \\
-$5$    & 10,00 & 1000 & 60,00 \\
-$10$   & 10,00 & 1000 & 60,00 \\
-$20$   & 10,00 & 1000 & 60,00 \\
-$25$   & 10,00 & 1000 & 60,00 \\
-$50$   & 8,32  & 832  & 58,40 \\
-$75$   & 7,68  & 768  & 57,71 \\
-\textbf{85} & \textbf{7,04} & \textbf{704} & \textbf{56,95} \\
-$100$  & 6,16  & 616  & 55,79 \\
-$125$  & 5,12  & 512  & 54,19 \\
-$150$  & 4,32  & 432  & 52,71 \\
-$200$  & 2,88  & 288  & 49,19 \\
-$300$  & 1,88  & 188  & 45,48 \\
-$500$  & 1,30  & 130  & 42,28 \\
-$700$  & 0,940 & 94,0 & 39,46 \\
-$1000$ & 0,720 & 72,0 & 37,15 \\
-$1500$ & 0,632 & 63,2 & 36,01 \\
-$2000$ & 0,576 & 57,6 & 35,21 \\ \bottomrule
-\end{tabular}%
-}
-
+    \centering
+    \caption{Barrido experimental en frecuencia ($V_{\text{in}} = 10\text{ mV}_{pp}$).}
+    \label{tab:barrido_frecuencia}
+    \large
+    \renewcommand{\arraystretch}{0.9}
+    \begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}cccc}
+        \toprule
+        $f\text{ [Hz]}$ & $V_{\text{out}}\text{ [V}_{pp}\text{]}$ & $G\text{ [V/V]}$ & $G\text{ [dB]}$ \\
+        \midrule
+        1    & 9,40  & 940  & 59,46 \\
+        2    & 9,36  & 936  & 59,43 \\
+        5    & 10,00 & 1000 & 60,00 \\
+        10   & 10,00 & 1000 & 60,00 \\
+        20   & 10,00 & 1000 & 60,00 \\
+        25   & 10,00 & 1000 & 60,00 \\
+        50   & 8,32  & 832  & 58,40 \\
+        75   & 7,68  & 768  & 57,71 \\
+        \textbf{85} & \textbf{7,04} & \textbf{704} & \textbf{56,95} \\
+        100  & 6,16  & 616  & 55,79 \\
+        125  & 5,12  & 512  & 54,19 \\
+        150  & 4,32  & 432  & 52,71 \\
+        200  & 2,88  & 288  & 49,19 \\
+        300  & 1,88  & 188  & 45,48 \\
+        500  & 1,30  & 130  & 42,28 \\
+        700  & 0,940 & 94,0 & 39,46 \\
+        1000 & 0,720 & 72,0 & 37,15 \\
+        1500 & 0,632 & 63,2 & 36,01 \\
+        2000 & 0,576 & 57,6 & 35,21 \\
+        \bottomrule
+    \end{tabular*}
 \end{table}
+
 Se puede observar que la frecuencia de corte medida fue de $\simeq85\mathrm{Hz}$ siendo más alta que la ideal, este corrimiento de $\simeq 13\%$ es debido a las tolerancias que tienen las resistencias y capacitores.
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\textwidth]{imagenes/bodetrucho.png}
+    \includegraphics[width=0.5\textwidth]{imagenes/bodetrucho.jpeg}
     \caption{Respuesta en frecuencia experimental y comparación con la curva simulada.}
     \label{fig:bode_exp}
 \end{figure}
@@ -365,7 +390,7 @@ El generador se configuró en modo \textbf{QRS Normal -- Adulto -- $120\,\mathrm
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\textwidth]{imagenes/generador.jpg}
+    \includegraphics[width=0.35\textwidth]{imagenes/generador.jpg}
     \caption{Generador ECG $N^\circ 3$}
     \label{fig:ECG}
 \end{figure}
@@ -373,7 +398,7 @@ El generador se configuró en modo \textbf{QRS Normal -- Adulto -- $120\,\mathrm
 
 \begin{figure}[H]
     \centering
-    \includegraphics[width=0.5\textwidth]{imagenes/ECG.jpg}
+    \includegraphics[width=0.45\textwidth]{imagenes/ECG.jpg}
     \caption{Señal ECG reconstruida a la salida del amplificador a partir del simulador.}
     \label{fig:osc_ecg_virtual}
 \end{figure}
