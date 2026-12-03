@@ -1,0 +1,1152 @@
+* .SUBCKT NE5532_BAD
+* .SUBCKT NE5532PW_BAD
+* .SUBCKT NE5532L3A  (Built on level3a op-amp)
+* .SUBCKT NJM5532SN
+* .SUBCKT NE5532TI_BAD
+* .SUBCKT NJM5534SN_BAD
+* .SUBCKT NE5534ON
+* .SUBCKT NE5534PH
+* .SUBCKT NE5534TI
+* .SUBCKT NJM4580_BAD
+* .SUBCKT BA4580R
+* .SUBCKT TL072
+
+***** NE5532 Source: Texas Instruments
+* C2 added to simulate compensated frequency response (Uwe Beis)
+ 
+* NE5532 OPERATIONAL AMPLIFIER "MACROMODEL" SUBCIRCUIT
+* CREATED USING NE5534 model from Texas InstrumentsAT 12:41
+* (REV N/A)      SUPPLY VOLTAGE: +/-15V
+* CONNECTIONS:   NON-INVERTING INPUT
+*                | INVERTING INPUT
+*                | | POSITIVE POWER SUPPLY
+*                | | | NEGATIVE POWER SUPPLY
+*                | | | | OUTPUT
+*                | | | | |
+.SUBCKT NE5532_BAD   1 2 3 4 5
+*
+  C1   11 12 7.703E-12
+  C2    6  7 23.500E-12
+  DI+   1 2  DX
+  DI-   2 1  DX
+  DC    5 53 DX
+  DE   54  5 DX
+  DLP  90 91 DX
+  DLN  92 90 DX
+  DP    4  3 DX
+  EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+  FB    7 99 POLY(5) VB VC VE VLP VLN 0 2.893E6 -3E6 3E6 3E6 -3E6
+  GA    6  0 11 12 1.382E-3
+  GCM   0  6 10 99 13.82E-9
+  IEE  10  4 DC 133.0E-6
+  HLIM 90  0 VLIM 1K
+  Q1   11  2 13 QX
+  Q2   12  1 14 QX
+  R2    6  9 100.0E3
+  RC1   3 11 723.3
+  RC2   3 12 723.3
+  RE1  13 10 329
+  RE2  14 10 329
+  REE  10 99 1.504E6
+  RO1   8  5 50
+  RO2   7 99 25
+  RP    3  4 7.757E3
+  VB    9  0 DC 0
+  VC    3 53 DC 2.700
+  VE   54  4 DC 2.700
+  VLIM  7  8 DC 0
+  VLP  91  0 DC 38
+  VLN   0 92 DC 38
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX NPN(IS=800.0E-18 BF=132)
+.ENDS
+
+
+***** NE5532 Source: Texas Instruments
+* C2 added to simulate compensated frequency response (Uwe Beis)
+* NE5532 WITHOUT VCC-VEE CURRENT DRAW
+* NE5532 OPERATIONAL AMPLIFIER "MACROMODEL" SUBCIRCUIT
+* CREATED USING NE5534 model from Texas InstrumentsAT 12:41
+* (REV N/A)      SUPPLY VOLTAGE: +/-15V
+* CONNECTIONS:     NON-INVERTING INPUT
+*                  | INVERTING INPUT
+*                  | | POSITIVE POWER SUPPLY
+*                  | | | NEGATIVE POWER SUPPLY
+*                  | | | | OUTPUT
+*                  | | | | |
+.SUBCKT NE5532PW_BAD   1 2 3 4 50
+*
+VA 5 50 0
+Bi+ 3 50 i=uramp(i(VA))
+Bi- 50 4 i=uramp(-i(VA))
+  C1   11 12 7.703E-12
+  C2    6  7 23.500E-12
+  DI+   1 2  DX
+  DI-   2 1  DX
+  DC    5 53 DX
+  DE   54  5 DX
+  DLP  90 91 DX
+  DLN  92 90 DX
+  DP    4  3 DX
+  EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+  FB    7 99 POLY(5) VB VC VE VLP VLN 0 2.893E6 -3E6 3E6 3E6 -3E6
+  GA    6  0 11 12 1.382E-3
+  GCM   0  6 10 99 13.82E-9
+  IEE  10  4 DC 133.0E-6
+  HLIM 90  0 VLIM 1K
+  Q1   11  2 13 QX
+  Q2   12  1 14 QX
+  R2    6  9 100.0E3
+  RC1   3 11 723.3
+  RC2   3 12 723.3
+  RE1  13 10 329
+  RE2  14 10 329
+  REE  10 99 1.504E6
+  RO1   8  5 50
+  RO2   7 99 25
+  RP    3  4 7.757E3
+  VB    9  0 DC 0
+  VC    3 53 DC 2.700
+  VE   54  4 DC 2.700
+  VLIM  7  8 DC 0
+  VLP  91  0 DC 38
+  VLN   0 92 DC 38
+.MODEL DX D(IS=800.0E-18)
+.MODEL QX NPN(IS=800.0E-18 BF=132)
+.ENDS
+
+
+***** NE5532 Source: UniversalOpAmp Level3A
+* CONNECTIONS:      NON-INVERTING INPUT
+*                   | INVERTING INPUT
+*                   | | POSITIVE POWER SUPPLY
+*                   | | | NEGATIVE POWER SUPPLY
+*                   | | | | OUTPUT
+*                   | | | | |
+.SUBCKT NE5532L3A   1 2 3 4 5
+X3A 1 2 3 4 5 level3a Avol=50k GBW=10Meg Slew=9Meg ilimit=38m rail=1.5 Vos=0 phimargin=60 en=5n enk=40 in=0.7p ink=150 Rin=50k
+.lib UniversalOpamp3A.lib ; XVII v17.0.37 thru 17.1.15 thru 24.0.12
+* .lib UniversalOpamps.sub ; IV v4.23l
+.ENDS
+
+
+* NE5532 Op Amp Model
+* Version: 005 
+* Date: 5/5/2023
+* Author: Nazar Shtybel
+* E-mail: nazar@s-audio.systems
+*
+* NJM5532_SN - JRC
+* NE5532TI_SN - Texas Instruments
+* 
+* The following parameters are modeled:
+* 1. Open loop gain and phase with RL and CL effects
+* 2. AC/DC Common mode rejection ratio
+* 3. AC/DC Power supply rejection ratio
+* 4. Slew rate
+* 5. Input voltage noise with 1/f
+* 6. Input curent noise with 1/f
+* 7. Input bias current with common mode and temperature effects
+* 8. Input offset current with temperature effects
+* 9. Input offset voltage with temperature effects
+* 10. Input impedance
+* 11. Output current through the supply rails
+* 12. Output current limit 
+* 13. Output voltage swing from rails with RL effects
+* 14. Output impedance
+* 15. Quiescent current vs Supply voltage with temperature effects
+* 16. Maximum supply voltage breakdown
+* 17. Overload recovery / No phase reversal
+* 18. Input common mode voltage range
+*
+* Connections:
+*                 Non-Inverting Input
+*                 | Inverting Input
+*                 | | +Supply Voltage
+*                 | | | -Supply Voltage
+*                 | | | | Output
+*                 | | | | | 
+.SUBCKT NJM5532SN 1 2 3 4 5
+D1 8 10 DX
+D3 7 10 DX
+D2 9 8 DX
+D4 9 7 DX
+E4 7 19 15 0 1
+R9 16 15 1
+R7 11 12 1
+R8 13 11 1
+G3 0 15 11 14 0.000001
+L1 16 0 320u
+E1 12 0 1 0 1
+E2 13 0 2 0 1
+E5 19 22 21 0 1
+R13 0 21 1.4k
+E3 14 4 3 4 0.5
+R10 0 16 1000k
+C2 0 2 4p
+C1 1 0 4p
+C3 1 2 4p
+E6 22 25 26 0 1
+G2 2 0 6 0 1
+R4 6 0 1E-6 TC=-3.1e-3
+I1 0 6 0.21
+G1 1 0 6 0 0.98
+R2 1 2 150k
+R1 0 1 900Meg
+R3 2 0 900Meg
+R24 39 0 1
+C4 39 0 554E-5
+G10 0 39 36 0 1
+G9 0 36 30 8 1000000
+R23 36 0 1
+D9 36 37 DX
+D11 38 36 DX
+G16 49 3 3 42 0.025
+G17 4 49 42 4 0.025
+R32 3 49 40
+R33 49 4 40
+R34 56 49 1
+G15 48 4 42 49 0.01
+G14 47 4 49 42 0.01
+D17 3 48 DX
+D15 3 47 DX
+D16 4 47 DY
+D18 4 48 DY
+D19 49 54 DX
+E13 54 3 51 49 1000
+V7 50 51 0.72
+D20 55 49 DX
+E14 55 4 53 49 1000
+V8 53 52 1.32
+E11 3 50 49 56 20
+G11 0 40 39 0 1
+R25 40 0 1
+C5 57 0 1.75E-7
+V3 20 0 0.235
+D5 20 21 DN
+R30 47 0 1G
+R31 48 0 1G
+R20 0 34 0.00002
+V5 33 0 0.235
+D7 33 34 DNC
+G7 0 2 34 0 1
+R19 0 32 0.00002
+V4 31 0 0.235
+D6 31 32 DNC
+G6 0 1 32 0 1
+G12 0 41 40 0 1
+R26 41 0 1
+C6 41 0 1000p
+C8 49 42 1p
+D13 42 43 DX
+E9 43 0 45 42 1000
+D14 44 42 DX
+E10 44 0 46 42 1000
+R21 3 4 36k
+D8 4 3 DB
+G8 3 4 35 0 1
+R22 0 35 1 TC=1.5e-3
+I3 0 35 0.0034
+E8 25 30 29 0 1
+R18 0 29 1
+I2 29 0 0.0006
+L5 56 5 300n
+R35 56 5 30
+E12 4 52 49 56 20
+G4 0 23 3 4 0.000003
+R14 24 23 1
+L3 24 0 3600u
+R15 0 24 10k
+G5 0 26 23 0 1
+R16 27 26 1
+L4 27 0 0.5u
+R17 0 27 50
+R28 49 45 1
+I4 49 45 0.84
+R29 49 46 1
+I5 46 49 0.44
+G13 0 42 41 0 1
+R27 42 0 1
+C7 42 0 1000p
+R5 7 1 50
+R6 8 2 50
+V2 3 10 2.37
+V1 9 4 1.26
+R36 40 57 0.52
+D10 0 37 DSRP
+D12 38 0 DSRN
+D21 7 8 DY
+D22 8 7 DY
+.model DX D(IS=1E-15)
+.model DY D(IS=1E-15 BV=50)
+.model DN D(KF=70e-13 T_ABS=27)
+.model DNC D(KF=60e-4 T_ABS=27)
+.model DB D(BV=46 T_ABS=27)
+.model DSRP D(BV=44.2K T_ABS=27)
+.model DSRN D(BV=44.2K T_ABS=27)
+.ENDS NJM5532SN
+
+
+.SUBCKT NE5532TI_BAD 1 2 3 4 5
+D1 8 10 DX
+D3 7 10 DX
+D2 9 8 DX
+D4 9 7 DX
+E4 7 19 15 0 1
+R9 16 15 1
+R7 11 12 1
+R8 13 11 1
+G3 0 15 11 14 0.000001
+L1 16 0 320u
+E1 12 0 1 0 1
+E2 13 0 2 0 1
+E5 19 22 21 0 1
+R13 0 21 1.4k
+E3 14 4 3 4 0.5
+R10 0 16 1000k
+C2 0 2 3.5p
+C1 1 0 3.5p
+C3 1 2 3.5p
+E6 22 25 26 0 1
+G2 2 0 6 0 1
+R4 6 0 1E-6 TC=-3.1e-3
+I1 0 6 0.21
+G1 1 0 6 0 0.98
+R2 1 2 150k
+R1 0 1 550Meg
+R3 2 0 550Meg
+R24 39 0 1
+C4 39 0 807E-5
+G10 0 39 36 0 1
+G9 0 36 30 8 1000000
+R23 36 0 1
+D9 36 37 DX
+D11 38 36 DX
+G16 49 3 3 42 0.025
+G17 4 49 42 4 0.025
+R32 3 49 40
+R33 49 4 40
+R34 56 49 1
+G15 48 4 42 49 0.01
+G14 47 4 49 42 0.01
+D17 3 48 DX
+D15 3 47 DX
+D16 4 47 DY
+D18 4 48 DY
+D19 49 54 DX
+E13 54 3 51 49 1000
+V7 50 51 0.74
+D20 55 49 DX
+E14 55 4 53 49 1000
+V8 53 52 1.32
+E11 3 50 49 56 18
+G11 0 40 39 0 1
+R25 40 0 1
+C5 57 0 1.75E-7
+V3 20 0 0.235
+D5 20 21 DN
+R30 47 0 1G
+R31 48 0 1G
+R20 0 34 0.00002
+V5 33 0 0.235
+D7 33 34 DNC
+G7 0 2 34 0 1
+R19 0 32 0.00002
+V4 31 0 0.235
+D6 31 32 DNC
+G6 0 1 32 0 1
+G12 0 41 40 0 1
+R26 41 0 1
+C6 41 0 750p
+C8 49 42 1p
+D13 42 43 DX
+E9 43 0 45 42 1000
+D14 44 42 DX
+E10 44 0 46 42 1000
+R21 3 4 36k
+D8 4 3 DB
+G8 3 4 35 0 1
+R22 0 35 1 TC=1.5e-3
+I3 0 35 0.003
+E8 25 30 29 0 1
+R18 0 29 1
+I2 29 0 0.0006
+L5 56 5 300n
+R35 56 5 50
+E12 4 52 49 56 18
+G4 0 23 3 4 0.000003
+R14 24 23 1
+L3 24 0 4800u
+R15 0 24 10k
+G5 0 26 23 0 1
+R16 27 26 1
+L4 27 0 0.45u
+R17 0 27 40
+R28 49 45 1
+I4 49 45 1.02
+R29 49 46 1
+I5 46 49 0.84
+G13 0 42 41 0 1
+R27 42 0 1
+C7 42 0 750p
+R5 7 1 50
+R6 8 2 50
+V2 3 10 2.3
+V1 9 4 1.26
+R36 40 57 0.63
+D10 0 37 DSRP
+D12 38 0 DSRN
+D21 7 8 DY
+D22 8 7 DY
+.model DX D(IS=1E-15)
+.model DY D(IS=1E-15 BV=50)
+.model DN D(KF=70e-13 T_ABS=27)
+.model DNC D(KF=60e-4 T_ABS=27)
+.model DB D(BV=46 T_ABS=27)
+.model DSRP D(BV=64.5K T_ABS=27)
+.model DSRN D(BV=64.5K T_ABS=27)
+.ENDS NE5532TI
+
+
+* NE5534 Op Amp Model
+* Version: 007 
+* Date: 8/22/2023
+* Author: Nazar Shtybel
+* E-mail: nazar@s-audio.systems
+*
+* NJM5534_SN - JRC
+* NE5534ON_SN - ON Semiconductor
+* NE5534PH_SN - Philips
+* NE5534TI_SN - Texas Instruments
+* 
+* The following parameters are modeled:
+* 1. Open loop gain and phase with RL and CL effects
+* 2. AC/DC Common mode rejection ratio
+* 3. AC/DC Power supply rejection ratio
+* 4. Slew rate
+* 5. Input voltage noise with 1/f
+* 6. Input curent noise with 1/f
+* 7. Input bias current with common mode and temperature effects
+* 8. Input offset current with temperature effects
+* 9. Input offset voltage with temperature effects
+* 10. Input impedance
+* 11. Output current through the supply rails
+* 12. Output current limit 
+* 13. Output voltage swing from rails with RL effects
+* 14. Output impedance
+* 15. Quiescent current vs Supply voltage with temperature effects
+* 16. Maximum supply voltage breakdown
+* 17. Overload recovery
+* 18. Input common mode voltage range
+*
+* Connections:
+*                 Non-Inverting Input
+*                 | Inverting Input
+*                 | | +Supply Voltage
+*                 | | | -Supply Voltage
+*                 | | | | Output
+*                 | | | | | 
+.SUBCKT NJM5534SN_BAD 1 2 3 4 5
+D1 8 10 DX
+D3 7 10 DX
+D2 9 8 DX
+D4 9 7 DX
+E4 7 19 15 0 1
+R9 16 15 1
+R7 11 12 1
+R8 13 11 1
+G3 0 15 11 14 0.000001
+L1 16 0 108u
+E1 12 0 1 0 1
+E2 13 0 2 0 1
+E5 19 22 21 0 1
+R13 0 21 0.55k
+E3 14 4 3 4 0.5
+R10 0 16 1000k
+C2 0 2 4.5p
+C1 1 0 4.5p
+C3 1 2 5.5p
+E6 22 25 26 0 1
+G2 2 0 6 0 1
+R4 6 0 1E-6 TC=-5e-3
+I1 0 6 0.5
+G1 1 0 6 0 0.99
+R2 1 2 200k
+R1 0 1 500Meg
+R3 2 0 500Meg
+R24 39 0 1
+C4 39 0 185E-5
+G10 0 39 36 0 1
+G9 0 36 30 8 700000
+R23 36 0 1
+D9 36 37 DX
+D11 38 36 DX
+G16 49 3 3 42 0.025
+G17 4 49 42 4 0.025
+R32 3 49 40
+R33 49 4 40
+R34 56 49 1
+G15 48 4 42 49 0.01
+G14 47 4 49 42 0.01
+D17 3 48 DX
+D15 3 47 DX
+D16 4 47 DY
+D18 4 48 DY
+D19 49 54 DX
+E13 54 3 51 49 1000
+V7 50 51 0.73
+D20 55 49 DX
+E14 55 4 53 49 1000
+V8 53 52 1.32
+E11 3 50 49 56 20
+G11 0 40 39 0 1
+R25 40 0 1
+C5 57 0 1.75E-7
+V3 20 0 0.235
+D5 20 21 DN
+R30 47 0 1G
+R31 48 0 1G
+R20 0 34 0.000001
+V5 33 0 0.235
+D7 33 34 DNC
+G7 0 2 34 0 1
+R19 0 32 0.000001
+V4 31 0 0.235
+D6 31 32 DNC
+G6 0 1 32 0 1
+G12 0 41 40 0 1
+R26 41 0 1
+C6 41 0 1700p
+C8 49 42 1p
+D13 42 43 DX
+E9 43 0 45 42 1000
+D14 44 42 DX
+E10 44 0 46 42 1000
+R21 3 4 36k
+D8 4 3 DB
+G8 3 4 35 0 1
+R22 0 35 1 TC=1.5e-3
+I3 0 35 0.0032
+E8 25 30 29 0 1
+R18 0 29 1
+I2 29 0 0.0008
+L5 56 5 170n
+R35 56 5 160
+E12 4 52 49 56 20
+G4 0 23 3 4 0.000003
+R14 24 23 1
+L3 24 0 2000u
+R15 0 24 10k
+G5 0 26 23 0 1
+R16 27 26 1
+L4 27 0 0.1u
+R17 0 27 30
+R28 49 45 1
+I4 49 45 0.92
+R29 49 46 1
+I5 46 49 0.72
+G13 0 42 41 0 1
+R27 42 0 1
+C7 42 0 1700p
+R5 7 1 50
+R6 8 2 50
+V2 3 10 2.0
+V1 9 4 1.31
+R36 40 57 0.8
+D10 0 37 DSRP
+D12 38 0 DSRN
+D21 7 8 DY
+D22 8 7 DY
+.model DX D(IS=1E-15)
+.model DY D(IS=1E-15 BV=50)
+.model DN D(KF=220e-13 T_ABS=27)
+.model DNC D(KF=70e-2 T_ABS=27)
+.model DB D(BV=46 T_ABS=27)
+.model DSRP D(BV=24.8K T_ABS=27)
+.model DSRN D(BV=24.8K T_ABS=27)
+.ENDS NJM5534SN
+
+
+.SUBCKT NE5534ON 1 2 3 4 5
+D1 8 10 DX
+D3 7 10 DX
+D2 9 8 DX
+D4 9 7 DX
+E4 7 19 15 0 1
+R9 16 15 1
+R7 11 12 1
+R8 13 11 1
+G3 0 15 11 14 0.000001
+L1 16 0 200u
+E1 12 0 1 0 1
+E2 13 0 2 0 1
+E5 19 22 21 0 1
+R13 0 21 0.85k
+E3 14 4 3 4 0.5
+R10 0 16 1000k
+C2 0 2 3.5p
+C1 1 0 3.5p
+C3 1 2 4.5p
+E6 22 25 26 0 1
+G2 2 0 6 0 1
+R4 6 0 1E-6 TC=-5e-3
+I1 0 6 0.5
+G1 1 0 6 0 0.99
+R2 1 2 200k
+R1 0 1 400Meg
+R3 2 0 400Meg
+R24 39 0 1
+C4 39 0 389E-5
+G10 0 39 36 0 1
+G9 0 36 30 8 1000000
+R23 36 0 1
+D9 36 37 DX
+D11 38 36 DX
+G16 49 3 3 42 0.03125
+G17 4 49 42 4 0.03125
+R32 3 49 32
+R33 49 4 32
+R34 56 49 1
+G15 48 4 42 49 0.01
+G14 47 4 49 42 0.01
+D17 3 48 DX
+D15 3 47 DX
+D16 4 47 DY
+D18 4 48 DY
+D19 49 54 DX
+E13 54 3 51 49 1000
+V7 50 51 0.75
+D20 55 49 DX
+E14 55 4 53 49 1000
+V8 53 52 1.37
+E11 3 50 49 56 15
+G11 0 40 39 0 1
+R25 40 0 1
+C5 57 0 2.5E-7
+V3 20 0 0.235
+D5 20 21 DN
+R30 47 0 1G
+R31 48 0 1G
+R20 0 34 0.00001
+V5 33 0 0.235
+D7 33 34 DNC
+G7 0 2 34 0 1
+R19 0 32 0.00001
+V4 31 0 0.235
+D6 31 32 DNC
+G6 0 1 32 0 1
+G12 0 41 40 0 1
+R26 41 0 1
+C6 41 0 1500p
+C8 49 42 1p
+D13 42 43 DX
+E9 43 0 45 42 1000
+D14 44 42 DX
+E10 44 0 46 42 1000
+R21 3 4 36k
+D8 4 3 DB
+G8 3 4 35 0 1
+R22 0 35 1 TC=1.5e-3
+I3 0 35 0.0032
+E8 25 30 29 0 1
+R18 0 29 1
+I2 29 0 0.0008
+L5 56 5 100n
+R35 56 5 75
+E12 4 52 49 56 15
+G4 0 23 3 4 0.000003
+R14 24 23 1
+L3 24 0 2800u
+R15 0 24 10k
+G5 0 26 23 0 1
+R16 27 26 1
+L4 27 0 0.13u
+R17 0 27 200
+R28 49 45 1
+I4 49 45 1.12
+R29 49 46 1
+I5 46 49 0.89
+G13 0 42 41 0 1
+R27 42 0 1
+C7 42 0 1500p
+R5 7 1 50
+R6 8 2 50
+V2 3 10 1.7
+V1 9 4 1.32
+R36 40 57 0.59
+D10 0 37 DSRP
+D12 38 0 DSRN
+D21 7 8 DY
+D22 8 7 DY
+.model DX D(IS=1E-15)
+.model DY D(IS=1E-15 BV=50)
+.model DN D(KF=155e-13 T_ABS=27)
+.model DNC D(KF=20e-3 T_ABS=27)
+.model DB D(BV=46 T_ABS=27)
+.model DSRP D(BV=53K T_ABS=27)
+.model DSRN D(BV=53K T_ABS=27)
+.ENDS NE5534ON
+
+
+.SUBCKT NE5534PH 1 2 3 4 5
+D1 8 10 DX
+D3 7 10 DX
+D2 9 8 DX
+D4 9 7 DX
+E4 7 19 15 0 1
+R9 16 15 1
+R7 11 12 1
+R8 13 11 1
+G3 0 15 11 14 0.000004
+L1 16 0 40u
+E1 12 0 1 0 1
+E2 13 0 2 0 1
+E5 19 22 21 0 1
+R13 0 21 0.85k
+E3 14 4 3 4 0.5
+R10 0 16 1000k
+C2 0 2 4.5p
+C1 1 0 4.5p
+C3 1 2 5.5p
+E6 22 25 26 0 1
+G2 2 0 6 0 1
+R4 6 0 1E-6 TC=-3e-3
+I1 0 6 0.35
+G1 1 0 6 0 0.99
+R2 1 2 100k
+R1 0 1 350Meg
+R3 2 0 350Meg
+R24 39 0 1
+C4 39 0 184E-5
+G10 0 39 36 0 1
+G9 0 36 30 8 900000
+R23 36 0 1
+D9 36 37 DX
+D11 38 36 DX
+G16 49 3 3 42 0.025
+G17 4 49 42 4 0.025
+R32 3 49 40
+R33 49 4 40
+R34 56 49 1
+G15 48 4 42 49 0.01
+G14 47 4 49 42 0.01
+D17 3 48 DX
+D15 3 47 DX
+D16 4 47 DY
+D18 4 48 DY
+D19 49 54 DX
+E13 54 3 51 49 1000
+V7 50 51 0.72
+D20 55 49 DX
+E14 55 4 53 49 1000
+V8 53 52 1.28
+E11 3 50 49 56 22
+G11 0 40 39 0 1
+R25 40 0 1
+C5 57 0 1.75E-7
+V3 20 0 0.235
+D5 20 21 DN
+R30 47 0 1G
+R31 48 0 1G
+R20 0 34 0.00001
+V5 33 0 0.235
+D7 33 34 DNC
+G7 0 2 34 0 1
+R19 0 32 0.00001
+V4 31 0 0.235
+D6 31 32 DNC
+G6 0 1 32 0 1
+G12 0 41 40 0 1
+R26 41 0 1
+C6 41 0 1750p
+C8 49 42 1p
+D13 42 43 DX
+E9 43 0 45 42 1000
+D14 44 42 DX
+E10 44 0 46 42 1000
+R21 3 4 36k
+D8 4 3 DB
+G8 3 4 35 0 1
+R22 0 35 1 TC=1.5e-3
+I3 0 35 0.0032
+E8 25 30 29 0 1
+R18 0 29 1
+I2 29 0 0.0008
+L5 56 5 150n
+R35 56 5 40
+E12 4 52 49 56 22
+G4 0 23 3 4 0.000005
+R14 24 23 1
+L3 24 0 1000u
+R15 0 24 10k
+G5 0 26 23 0 1
+R16 27 26 1
+L4 27 0 0.04u
+R17 0 27 12
+R28 49 45 1
+I4 49 45 1.0
+R29 49 46 1
+I5 46 49 1.0
+G13 0 42 41 0 1
+R27 42 0 1
+C7 42 0 1750p
+R5 7 1 50
+R6 8 2 50
+V2 3 10 2.0
+V1 9 4 1.245
+R36 40 57 0.85
+D10 0 37 DSRP
+D12 38 0 DSRN
+D21 7 8 DY
+D22 8 7 DY
+.model DX D(IS=1E-15)
+.model DY D(IS=1E-15 BV=50)
+.model DN D(KF=155e-13 T_ABS=27)
+.model DNC D(KF=20e-3 T_ABS=27)
+.model DB D(BV=46 T_ABS=27)
+.model DSRP D(BV=25.9K T_ABS=27)
+.model DSRN D(BV=25.9K T_ABS=27)
+.ENDS NE5534PH
+
+
+.SUBCKT NE5534TI 1 2 3 4 5
+D1 8 10 DX
+D3 7 10 DX
+D2 9 8 DX
+D4 9 7 DX
+E4 7 19 15 0 1
+R9 16 15 1
+R7 11 12 1
+R8 13 11 1
+G3 0 15 11 14 0.000001
+L1 16 0 124u
+E1 12 0 1 0 1
+E2 13 0 2 0 1
+E5 19 22 21 0 1
+R13 0 21 0.85k
+E3 14 4 3 4 0.5
+R10 0 16 1000k
+C2 0 2 3.5p
+C1 1 0 3.5p
+C3 1 2 4.5p
+E6 22 25 26 0 1
+G2 2 0 6 0 1
+R4 6 0 1E-6 TC=-2.5e-3
+I1 0 6 0.76
+G1 1 0 6 0 0.99
+R2 1 2 115k
+R1 0 1 185Meg
+R3 2 0 185Meg
+R24 39 0 1
+C4 39 0 232E-5
+G10 0 39 36 0 1
+G9 0 36 30 8 700000
+R23 36 0 1
+D9 36 37 DX
+D11 38 36 DX
+G16 49 3 3 42 0.025
+G17 4 49 42 4 0.025
+R32 3 49 40
+R33 49 4 40
+R34 56 49 1
+G15 48 4 42 49 0.01
+G14 47 4 49 42 0.01
+D17 3 48 DX
+D15 3 47 DX
+D16 4 47 DY
+D18 4 48 DY
+D19 49 54 DX
+E13 54 3 51 49 1000
+V7 50 51 0.75
+D20 55 49 DX
+E14 55 4 53 49 1000
+V8 53 52 1.33
+E11 3 50 49 56 18
+G11 0 40 39 0 1
+R25 40 0 1
+C5 57 0 1.75E-7
+V3 20 0 0.235
+D5 20 21 DN
+R30 47 0 1G
+R31 48 0 1G
+R20 0 34 0.00001
+V5 33 0 0.235
+D7 33 34 DNC
+G7 0 2 34 0 1
+R19 0 32 0.00001
+V4 31 0 0.235
+D6 31 32 DNC
+G6 0 1 32 0 1
+G12 0 41 40 0 1
+R26 41 0 1
+C6 41 0 1500p
+C8 49 42 1p
+D13 42 43 DX
+E9 43 0 45 42 1000
+D14 44 42 DX
+E10 44 0 46 42 1000
+R21 3 4 36k
+D8 4 3 DB
+G8 3 4 35 0 1
+R22 0 35 1 TC=1.5e-3
+I3 0 35 0.0034
+E8 25 30 29 0 1
+R18 0 29 1
+I2 29 0 0.0003
+L5 56 5 170n
+R35 56 5 30
+E12 4 52 49 56 18
+G4 0 23 3 4 0.000003
+R14 24 23 1
+L3 24 0 2000u
+R15 0 24 10k
+G5 0 26 23 0 1
+R16 27 26 1
+L4 27 0 0.085u
+R17 0 27 50
+R28 49 45 1
+I4 49 45 1
+R29 49 46 1
+I5 46 49 0.84
+G13 0 42 41 0 1
+R27 42 0 1
+C7 42 0 1500p
+R5 7 1 50
+R6 8 2 50
+V2 3 10 2.38
+V1 9 4 1.6
+R36 40 57 0.85
+D10 0 37 DSRP
+D12 38 0 DSRN
+D21 7 8 DY
+D22 8 7 DY
+.model DX D(IS=1E-15)
+.model DY D(IS=1E-15 BV=50)
+.model DN D(KF=155e-13 T_ABS=27)
+.model DNC D(KF=20e-3 T_ABS=27)
+.model DB D(BV=46 T_ABS=27)
+.model DSRP D(BV=30.5K T_ABS=27)
+.model DSRN D(BV=30.5K T_ABS=27)
+.ENDS NE5534TI
+
+* PSpice Model Editor - Version 10.5.0
+*PART NUMBER:NJM4580
+*BIPOLAR OPAMP
+*Version:1
+*Please note that the inaccuracy is involved to it when you use this model.
+*Please refrain from the model's resale.
+********************************************
+*Model Generated by NEW JAPAN RADIO CO.,LTD*
+*            All Rights Reserved           *
+*   Commercial Use or Resale Restricted    *
+********************************************
+* .SUBCKT NJM4580 OUT1 -IN1 +IN1 V- +IN2 -IN2 OUT2 V+
+* X1 +IN1 -IN1 V+ V- OUT1 njm4580_s
+* X2 +IN2 -IN2 V+ V- OUT2 njm4580_s
+* .ENDS NJM4580
+*$
+* connections:    non-inverting input
+*                 | inverting input
+*                 | | positive power supply
+*                 | | | negative power supply
+*                 | | | | output
+*                 | | | | |
+*                 | | | | |
+* .subckt njm4580_s 1 2 3 4 5
+.SUBCKT NJM4580_BAD   1 2 3 4 5
+  C1   11 12 {C1}
+  C2    6  7 {C2}
+  DC    5 53 DMOD2
+  DE   54  5 DMOD2
+  DLP  90 91 DMOD1
+  DLN  92 90 DMOD1
+  DP    4  3 DMOD1
+  EGND 99  0 poly(2) (3,0) (4,0) 0 .5 .5
+  FB    7 99 poly(5) vb vc ve vlp vln 0 1.34E+05 -1.00E+03 1.00E+03 1.34E+05 -1.34E+05
+  GA    6  0 11 12 {GA}
+  GCM   0  6 10 99 {GCM}
+  IEE   3 10 dc {IEE}
+  HLIM 90  0 vlim 1K
+  Q1   11  2 13 PNP1
+  Q2   12  1 14 PNP2
+  R2    6  9 100.00E3
+  RC1   4 11 {RC1}
+  RC2   4 12 {RC2}
+  RE1  13 10 {RE1}
+  RE2  14 10 {RE2}
+  REE  10 99 {REE}
+  RO1   8  5 {RO1}
+  RO2   7 99 {RO2}
+  RP    3  4 {RP}
+  VB    9  0 dc 0
+  VC    3 53 dc {VC}
+  VE   54  4 dc {VE}
+  VLIM  7  8 dc 0
+  VLP  91  0 dc {VLP}
+  VLN   0 92 dc {VLN}
+.MODEL DMOD1 D (T_MEASURED = 25	IS = 8.00E-16)
+.MODEL DMOD2 D (T_MEASURED = 25	IS = 8.00E-16 RS = 1m CJO = 10p)
+.MODEL PNP1 PNP (T_MEASURED = 25 IS = 8.00E-16 BF = 24390.2439)
+.MODEL PNP2 PNP (T_MEASURED = 25 IS = {ISM2} BF = {BFM2})
+.PARAM
++ C1 = 8.5E-11
++ C2 = 0.95E-09
++ GCM =	2.98E-07
++ GA = 9.42E-02
++ IEE =	5.07E-03
++ RC1 =	10.61
++ RC2 =	10.61
++ RE1 =	0.33
++ RE2 =	0.33
++ REE =	4.00E+04
++ RO1 =	50
++ RO2 =	25
++ RP = 1.0E+04
++ VC = 2.324
++ VE = 2.324
++ VLP =	80
++ VLN =	80
++ ISM2 = 8.092605E-16
++ BFM2 = 25641.02564
+* .ends njm4580_s
+.ENDS NJM4580
+
+
+* PSpice Model Editor - Version 16.6.0
+*$
+* BA4580R/BA4580Y-M
+*
+* Rev.002 2016.May
+*
+* Low Noise Operational Amplifier 'Macromodel' Subcircuit
+*
+* All Rights Reserved Copyright (c) ROHM CO., LTD.
+*
+* .subckt BA4580R OUT1 -IN1 +IN1 VEE +IN2 -IN2 OUT2 VCC
+* X_U1 +IN1 -IN1 VCC VEE OUT1  ba4580r_sub
+* X_U2 +IN2 -IN2 VCC VEE OUT2  ba4580r_sub
+* .ends
+*.SUBCKT ba4580r_sub +IN -IN VCC VEE OUT
+.SUBCKT BA4580R +IN -IN VCC VEE OUT
+R_R27         N227606 N165981  10 TC=0.001,0 
+R_R24         N226095 VCC  1.4k TC=0.0037,0  
+Q_Q17         N227264 N168651 VCC QP3 17
+Q_Q1         N165977 -IN N164947 QP2 27
+Q_Q50         N226799 N165981 N226803 QN1 10
+Q_Q9         N165977 N165977 N165985 QN1 2
+R_R23         VEE N165985  4k TC=0.001,0 
+Q_Q49         N168651 N168651 VCC QP1 1   
+C_C3         N227606 N227621  9.5p  TC=0,0             
+R_R26         VEE N226803  32k TC=0.001,0 
+G_G1         N168651 VEE N215189 VEE 1
+R_R20         VEE N215189  43 TC=-0.0015,0.00001  
+Q_Q2         N165981 +IN N164947 QP2 27
+I_I5         VEE N215189 DC 1uAdc  
+Q_Q51         N227621 N226803 VEE QN2 3
+C_C2         VEE N165985  30p  TC=0,0 
+R_R22         VEE N166000  4k TC=0.001,0 
+Q_Q10         N165981 N165977 N166000 QN1 2
+R_R25         N226799 VCC  900 TC=0.001,0 
+Q_Q15         N164947 N168651 N226095 QP1 14.0
+Q_Q52         VEE N168651 VCC QP4 42.0
+R_R28         N227621 N233224  50k TC=0.001,0 
+Q_Q53         VEE N227621 N233626 QP3 1
+Q_Q54         VCC N227264 N233088 QN2 3.5
+Q_Q55         N227264 N227264 N233224 QN1 4
+Q_Q56         N227264 N233224 N227621 QN1 4
+R_R29         OUT N233088  35 TC=0.001,0  
+R_R30         N233626 OUT  80 TC=0.001,0
+*
+*
+*
+.model QN1 npn
++ is=5e-016
++ bf=380
++ nf=1
++ vaf=100
++ ikf=0.001
+*
+.model QN2 npn
++ is=5e-016
++ bf=400
++ nf=1
++ vaf=100
++ ikf=0.001
++ xtb=1
+*
+.model QP1 pnp
++ is=7e-016
++ bf=120
++ nf=1
++ vaf=45
++ ikf=2.0e-005
++ xti=2
+*
+.model QP2 pnp
++ is=5e-016
++ bf=137
++ nf=1
++ vaf=50
++ ikf=2.0e-005
++ xti=2
+*
+.model QP3 pnp
++ is=5e-016
++ bf=1400
++ nf=1
++ vaf=100
++ ikf=2e-005
++ xti=1.5
+*
+.model QP4 pnp
++ is=5e-016
++ bf=2000
++ nf=1
++ vaf=70
++ ikf=2e-005
++ xti=1
+.ends
+
+* TL072 OPERATIONAL AMPLIFIER "MACROMODEL" SUBCIRCUIT
+* CREATED USING PARTS RELEASE 4.01 ON 06/16/89 AT 13:08
+* (REV N/A)      SUPPLY VOLTAGE: +/-15V
+* CONNECTIONS:   NON-INVERTING INPUT
+*                | INVERTING INPUT
+*                | | POSITIVE POWER SUPPLY
+*                | | | NEGATIVE POWER SUPPLY
+*                | | | | OUTPUT
+*                | | | | |
+.SUBCKT TL072    1 2 3 4 5
+*
+  C1   11 12 3.498E-12
+  C2    6  7 15.00E-12
+  DC    5 53 DX
+  DE   54  5 DX
+  DLP  90 91 DX
+  DLN  92 90 DX
+  DP    4  3 DX
+  EGND 99  0 POLY(2) (3,0) (4,0) 0 .5 .5
+  FB    7 99 POLY(5) VB VC VE VLP VLN 0 4.715E6 -5E6 5E6 5E6 -5E6
+  GA    6  0 11 12 282.8E-6
+  GCM   0  6 10 99 8.942E-9
+  ISS   3 10 DC 195.0E-6
+  HLIM 90  0 VLIM 1K
+  J1   11  2 10 JX
+  J2   12  1 10 JX
+  R2    6  9 100.0E3
+  RD1   4 11 3.536E3
+  RD2   4 12 3.536E3
+  RO1   8  5 150
+  RO2   7 99 150
+  RP    3  4 2.143E3
+  RSS  10 99 1.026E6
+  VB    9  0 DC 0
+  VC    3 53 DC 2.200
+  VE   54  4 DC 2.200
+  VLIM  7  8 DC 0
+  VLP  91  0 DC 25
+  VLN   0 92 DC 25
+.MODEL DX D(IS=800.0E-18)
+.MODEL JX PJF(IS=15.00E-12 BETA=270.1E-6 VTO=-1)
+.ENDS
+
