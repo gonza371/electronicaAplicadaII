@@ -4,8 +4,8 @@
 
 % --- Metadatos del Informe ---
 % COMPLETAR: numero de TP y autores
-\titulo{Trabajo Práctico: Amplificador de Potencia Clase AB con MOSFET}
-\autores{Apellido Nombre, Apellido Nombre, Apellido Nombre}
+\titulo{Trabajo Práctico Nro. 4: Amplificador de Potencia Clase AB}
+\autores{Leon Parfait Manuel, Filsinger Gonzalo, Perea Ignacio}
 \materia{Electrónica Aplicada II}
 \comision{4R2}
 
@@ -13,16 +13,13 @@
 
 \maketitle
 
-\todo[inline]{Completar el número de TP y los nombres de los autores en los metadatos (se dejaron nombres genéricos).}
-
 \begin{abstract}
-En este informe se presenta el diseño, la simulación en LTspice, el diseño del circuito impreso en KiCad y la caracterización experimental de un amplificador de audio de potencia clase AB con etapa de salida complementaria de MOSFET de potencia (IRF540N/IRF9540N), capaz de entregar al menos $2\W$ sobre una carga de $8\ohm$ con alimentación simétrica de $\pm 15\V$. Se dimensiona la polarización de reposo mediante un multiplicador de $V_{BE}$ ajustable con trimpot, se incorpora una realimentación global desde la salida con una red de compensación que elimina el sobreimpulso en alta frecuencia y se agrega una etapa de entrada de ganancia 4 para excitar el amplificador desde la salida de audio de una computadora. En simulación se obtuvo una distorsión armónica total menor que $0{,}01\%$ a $1\,\mathrm{kHz}$ y de $0{,}18\%$ a $20\,\mathrm{kHz}$. Finalmente, se detallan el ajuste de la corriente de reposo, la medición de potencia, respuesta en frecuencia y distorsión sobre el prototipo y su comparación con los cálculos y la simulación.
+En este informe se presenta el diseño, la simulación en LTspice y la experimentación de un amplificador de audio de potencia clase AB con tecnología MOSFET de potencia (IRF530N/IRF9530N), capaz de entregar al menos $2\W$ sobre una carga de $8\ohm$ con alimentación simétrica de $\pm 15\V$. Se dimensiona la polarización de reposo mediante un multiplicador de $V_{BE}$ y se agrega una etapa de entrada amplificadora para excitar al amplificador con la salida de audio de jack 3.5mm.
 \end{abstract}
 
-\todo[inline]{Actualizar el resumen con los resultados experimentales finales (potencia medida, THD medido, corriente de reposo y temperatura del disipador).}
 
 \begin{IEEEkeywords}
-Amplificador clase AB, MOSFET de potencia, distorsión de cruce, multiplicador de $V_{BE}$, THD, LTspice, KiCad.
+Amplificador clase AB, MOSFET, distorsión de cruce, multiplicador de $V_{BE}$, THD, LTspice.
 \end{IEEEkeywords}
 
 %=====================================================================
@@ -46,27 +43,7 @@ AB & $180^\circ < \theta < 360^\circ$ & Menor distorsión, potencia de reposo \\
 }
 \end{table}
 
-La consigna del trabajo consiste en diseñar, simular y construir una etapa clase AB complementaria para una carga $R_L = 8\ohm$ y una potencia $P_L \ge 2\W$ alimentada con $\pm 15\V$, justificando la tecnología y el par complementario, calculando tensiones y corrientes, estableciendo la corriente de reposo, diseñando la polarización, estimando la disipación y verificando el circuito por simulación y por medición. Además, se agregó una etapa de entrada para poder excitar el amplificador con música desde el conector de audio de una computadora. Las especificaciones resultantes se resumen en la Tabla~\ref{tab:especificaciones}.
-
-\begin{table}[H]
-\centering
-\caption{Especificaciones de diseño del amplificador.}
-\label{tab:especificaciones}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lll@{}}
-\toprule
-\textbf{Parámetro} & \textbf{Valor objetivo} & \textbf{Criterio técnico} \\ \midrule
-Carga ($R_L$) & $8\ohm$ & Parlante \\
-Potencia en la carga & $P_L \ge 2\W$ & Consigna \\
-Alimentación & $\pm 15\V$ & Consigna \\
-Tecnología de salida & MOSFET complementario & Elección del grupo \\
-Corriente de reposo & $I_Q = 20\mA$ & Distorsión de cruce baja con disipación moderada \\
-Ganancia total & $4\,\mathrm{V/V}$ ($12\,\mathrm{dB}$) & $1\,\mathrm{V_{ef}}$ de entrada $\rightarrow$ $4\,\mathrm{V_{ef}}$ en la carga \\
-Entrada & Jack de $3{,}5\,\mathrm{mm}$ & Salida de audio de PC, volumen ajustable \\
-Distorsión (THD) & $< 1\%$ & Calidad de audio aceptable \\ \bottomrule
-\end{tabular}%
-}
-\end{table}
+La consigna del trabajo consiste en diseñar, simular y construir una etapa clase AB complementaria para una carga $R_L = 8\ohm$ y una potencia $P_L \ge 2\W$ alimentada con $\pm 15\V$.
 
 %=====================================================================
 \section{Selección de la Tecnología y de los Componentes}
@@ -90,10 +67,21 @@ Estabilidad térmica & $V_{BE}$ baja con $T$: riesgo de embalamiento & Depende d
 }
 \end{table}
 
-Se seleccionó tecnología MOSFET porque la corriente continua de compuerta es prácticamente nula (el excitador sólo debe cargar y descargar las capacitancias de compuerta), la corriente de reposo se controla mediante una única tensión $V_{GG}$ entre compuertas y el diseño evidencia la diferencia entre tensión de umbral, polarización y conducción real. La contrapartida es la elevada dispersión de $V_{GS(th)}$ (de $2$ a $4\V$ en los dispositivos empleados), que obliga a ajustar la polarización experimentalmente mediante un trimpot y a comprobar la estabilidad térmica con el circuito caliente.
+Se seleccionó tecnología MOSFET por dos motivos. En primer lugar, la
+corriente de excitación: con un BJT, para $I_{o,p} = 0{,}71\A$ y
+$\beta_{\min} \approx 40$ la corriente de base de pico sería
+$I_{B,p} \simeq I_{o,p}/\beta_{\min} \approx 17,68\mA$ esto hace que la red de
+polarización, con el criterio $I_R \ge 10\,I_{B,p}$, debería llevar unos
+$177\mA$ y a ese nivel de corriente se excede la zona lineal de un operacional de propósito general como el TL082 reduciendo su excursión útil y aumentando la distorsión, por lo que habría que implementar una etapa Darlington o excitadora adicional. Con MOSFET la corriente continua de compuerta es prácticamente nula y el excitador solo
+debe cargar y descargar las capacitancias de compuerta. En segundo lugar, la
+corriente de reposo se controla mediante una única tensión $V_{GG}$ entre
+compuertas. La contrapartida es la elevada
+dispersión de $V_{GS(th)}$ (de $2$ a $4\V$ en los dispositivos empleados),
+que obliga a ajustar la polarización experimentalmente mediante un trimpot y
+a comprobar la estabilidad térmica con el circuito caliente.
 
 \subsection{Par complementario}
-Se adoptó el par complementario IRF540N (canal N) e IRF9540N (canal P), ambos en encapsulado TO-220 con el mismo orden de pines (compuerta, drenaje, fuente). La Tabla~\ref{tab:mosfets} resume los parámetros relevantes según las hojas de datos~\cite{ir_irf540n,ir_irf9540n}.
+Se adoptó el par complementario IRF530N (canal N) e IRF9530N (canal P), ambos en encapsulado TO-220. La Tabla~\ref{tab:mosfets} resume los parámetros relevantes según las hojas de datos~\cite{infineon_irf9530n,infineon_irf530n}.
 
 \begin{table}[H]
 \centering
@@ -102,26 +90,20 @@ Se adoptó el par complementario IRF540N (canal N) e IRF9540N (canal P), ambos e
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{@{}lll@{}}
 \toprule
-\textbf{Parámetro} & \textbf{IRF540N (N)} & \textbf{IRF9540N (P)} \\ \midrule
+\textbf{Parámetro} & \textbf{IRF530N (N)} & \textbf{IRF9530N (P)} \\ \midrule
 $V_{DSS}$ & $100\V$ & $-100\V$ \\
-$I_D$ máx. & $33\A$ & $-23\A$ \\
-$R_{DS(on)}$ & $44\,\mathrm{m}\ohm$ & $117\,\mathrm{m}\ohm$ \\
+$I_D$ máx. ($T_C = 25\,\Celsius$) & $17\A$ & $-14\A$ \\
+$R_{DS(on)}$ (máx.) & $90\,\mathrm{m}\ohm$ & $200\,\mathrm{m}\ohm$ \\
 $V_{GS(th)}$ & $2$ a $4\V$ & $-2$ a $-4\V$ \\
-$g_{fs}$ (mín.) & $21\,\mathrm{S}$ & $5{,}3\,\mathrm{S}$ \\
-$C_{iss}$ (típ.) & $\approx 1960\,\mathrm{pF}$ & $\approx 1300\,\mathrm{pF}$ \\
-$R_{\theta JC}$ & $\approx 1{,}15\,\Celsius/\W$ & $\approx 1{,}1\,\Celsius/\W$ \\ \bottomrule
+$g_{fs}$ (mín.) & $12\,\mathrm{S}$ & $3{,}2\,\mathrm{S}$ \\
+$C_{iss}$ (típ.) & $920\,\mathrm{pF}$ & $760\,\mathrm{pF}$ \\
+$R_{\theta JC}$ (máx.) & $2{,}15\,\Celsius/\W$ & $1{,}9\,\Celsius/\W$ \\ \bottomrule
 \end{tabular}%
 }
 \end{table}
 
-\todo[inline]{Verificar los valores de la Tabla~\ref{tab:mosfets} contra la revisión exacta de la hoja de datos utilizada (algunas revisiones difieren en $g_{fs}$ y $R_{DS(on)}$).}
-
-Ninguno de los dos dispositivos está pensado para operar en modo lineal, sino para conmutación; sin embargo, con una disipación de $2$ a $3\W$ por transistor y un disipador adecuado la operación es segura, y se verifica el comportamiento térmico en la etapa experimental.
-
 \subsection{Operacional y transistores de excitación}
-Para la etapa de entrada y el excitador se empleó el operacional doble BiFET TL082, cuya entrada JFET presenta corrientes de polarización despreciables. En las simulaciones se utilizó el modelo del ADTL082, de prestaciones similares (producto ganancia-ancho de banda de $5\,\mathrm{MHz}$ y corriente de cortocircuito de unos $27\mA$ según su hoja de datos~\cite{adi_adtl082}). Los transistores BD139 (NPN) y BD140 (PNP) cumplen la función de desplazadores de nivel en base común: sus emisores se unen a la salida del operacional, sus bases a la red de polarización y sus colectores excitan las compuertas de Q3 y Q4, con R4 y R8 como cargas hacia los rieles.
-
-\todo[inline]{Repetir las simulaciones con los modelos finales (IRF540N, IRF9540N y TL082): los resultados de la Sección~\ref{sec:sim} se obtuvieron con IRF530, IRF9530 y ADTL082, que tienen menores capacitancias de compuerta y transconductancia.}
+Para la etapa de entrada y el excitador se empleó el operacional doble BiFET TL082, cuya entrada JFET presenta corrientes de polarización despreciables. En las simulaciones se utilizó el modelo del ADTL082, de prestaciones similares, ya que se encontraba de forma nativa en LTspice. Los transistores BD139 (NPN) y BD140 (PNP) cumplen la función de desplazadores de nivel en base común: sus emisores se unen a la salida del operacional, sus bases a la red de polarización y sus colectores excitan las compuertas de Q3 y Q4, con R4 y R8 como cargas hacia los rieles.
 
 %=====================================================================
 \section{Diseño y Cálculos}
@@ -145,13 +127,13 @@ La tensión de compuerta necesaria en el pico positivo es aproximadamente $V_{o,
 \subsection{Potencia, rendimiento y disipación}
 Con alimentación simétrica $\pm V_{CC}$ y una etapa clase B ideal, la corriente media por fuente es $I_{o,p}/\pi$, y se cumplen~\cite{apunte_ea2}:
 \begin{align}
-    P_S &= \frac{2V_{CC}I_{o,p}}{\pi} \\
-    \eta &= \frac{P_L}{P_S} = \frac{\pi}{4}\frac{V_{o,p}}{V_{CC}} \\
-    P_Q &= \frac{V_{CC}V_{o,p}}{\pi R_L} - \frac{V_{o,p}^2}{4R_L} \\
-    P_{Q,\max} &= \frac{V_{CC}^2}{\pi^2R_L} \quad \text{para } V_{o,p} = \frac{2V_{CC}}{\pi} \\
-    P_{Q0,\mathrm{total}} &\simeq 2V_{CC}I_Q
+    P_S &= \frac{2V_{CC}I_{o,p}}{\pi} && \text{\footnotesize (potencia de fuentes)} \\
+    \eta &= \frac{P_L}{P_S} = \frac{\pi}{4}\frac{V_{o,p}}{V_{CC}} && \text{\footnotesize (rendimiento)} \\
+    P_Q &= \frac{V_{CC}V_{o,p}}{\pi R_L} - \frac{V_{o,p}^2}{4R_L} && \text{\footnotesize (disipación por MOSFET)} \\
+    P_{Q,\max} &= \frac{V_{CC}^2}{\pi^2 R_L} && \text{\footnotesize (disipación máxima)} \\
+    P_{Q0,\mathrm{total}} &\simeq 2V_{CC}I_Q && \text{\footnotesize (potencia de reposo)}
 \end{align}
-La Tabla~\ref{tab:potencias} reúne los valores teóricos para la condición de diseño.
+donde $P_{Q,\max}$ se alcanza para $V_{o,p} = 2V_{CC}/\pi$. La Tabla~\ref{tab:potencias} reúne los valores teóricos para la condición de diseño.
 
 \begin{table}[H]
 \centering
@@ -176,112 +158,96 @@ El rendimiento queda lejos del máximo teórico de $78{,}5\%$ porque la excursi�
 \subsection{Polarización: corriente de reposo y multiplicador de \texorpdfstring{$V_{BE}$}{VBE}}
 Para establecer la corriente de reposo se necesita una tensión entre compuertas
 \begin{equation}
-    V_{GG} \simeq V_{GS,N} + |V_{GS,P}| + 2I_QR_S
+    V_{BIAS,MOS} \simeq V_{GS,N} + |V_{GS,P}| + 2I_QR_S
     \label{eq:vgg}
 \end{equation}
-con $R_S = 1\ohm$ (resistores de fuente R11 y R12) e $I_Q = 20\mA$, de modo que la caída en cada resistor es de $20\mV$ y permite medir $I_Q$ con un tester. Con una $V_{GS(th)}$ de $2$ a $4\V$ y dispersión entre unidades, el valor de $V_{GG}$ debe ajustarse experimentalmente.
+con $R_S = 1\ohm$ e $I_Q = 20\mA$, de modo que la caída en cada resistor es de $20\mV$ y permite medir $I_Q$ con un voltimetro. Con una $V_{GS(th)}$ de $2$ a $4\V$ y dispersión entre unidades, el valor de $V_{GG}$ debe ajustarse experimentalmente. Por lo que se calcularon los casos extremos:
 
-La tensión $V_{GG}$ la fija la cadena R5--(R6+RV2)--R7, conectada entre las bases de Q1 y Q2. Sobre la resistencia central $R_T = R_6 + RV_2$ cae $V_2 = V_{BE1} + V_{EB2}$, por lo que circula $I_T = V_2/R_T$; esa corriente, más las corrientes de base, recorre las resistencias de brazo $R_B = R_5 = R_7$:
-\begin{equation}
-    V_{GG} = V_2 + R_B\left(2I_T + I_{B1} + |I_{B2}|\right)
-    \label{eq:vgg_cadena}
-\end{equation}
-Despejando la resistencia central:
-\begin{equation}
-    R_T = \frac{2R_BV_2}{V_{GG} - V_2 - R_B\left(I_{B1} + |I_{B2}|\right)}
-    \label{eq:rt}
-\end{equation}
-Las corrientes de base \emph{suman} caída en los brazos, por lo que la cadena debe aportar menos de $V_{GG}$. Para que $V_{GG}$ dependa poco de la ganancia de los BJT se adopta $I_T \geq 10\,I_B$, lo que conduce a brazos de $R_B = 4{,}7\kohm$.
+\begin{align}
+    V_{BIAS,MOS} \simeq 2\V + |-2\V| + 20\mA\cdot 1 \Omega = 4,04V \\
+    V_{BIAS,MOS} \simeq 4\V + |-4\V| + 20\mA\cdot 1 \Omega = 8,04V 
+\end{align}
 
-\paragraph*{Valores de $V_{GS}$ a $20\mA$.} Con un banco de prueba de un único transistor en LTspice se midió la tensión necesaria para $20\mA$ de drenaje (Tabla~\ref{tab:vgs}). La deriva térmica resulta de $(3{,}196-3{,}370)\V/150\,\Celsius \approx -1{,}2\,\mathrm{mV}/\Celsius$.
-
-\begin{table}[H]
-\centering
-\caption{$|V_{GS}|$ necesaria para $I_D = 20\mA$ en la simulación.}
-\label{tab:vgs}
-\begin{tabular}{@{}lcc@{}}
-\toprule
-\textbf{Dispositivo} & $T\,[\Celsius]$ & $|V_{GS}|\,[\V]$ \\ \midrule
-IRF9530 (modelo Vishay) & $25$ & $3{,}370$ \\
-IRF9530 (modelo Vishay) & $175$ & $3{,}196$ \\ \bottomrule
-\end{tabular}
-\end{table}
+Para esto se utiliza un multiplicador de $V_{BE}$ el cual mantiene la tensión y ayuda con el comportamiento térmico al incorporarlos en el mismo disipador, tiene la siguiente topología:
 
 \begin{figure}[H]
     \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Característica de transferencia simulada ($I_D$ vs. $V_{GS}$) del IRF9530 a 25 y 175~\textdegree C y comparación con la hoja de datos}
-    \caption{Banco de prueba de un transistor: característica de transferencia.}
-    \label{fig:transferencia}
+    \includegraphics[width=0.20\textwidth]{imagenes/multiplicador.png}
+    \caption{Multiplicador de $V_{BE}$}
+    \label{fig:multi}
 \end{figure}
 
-Con $R_B = 10\kohm$ y $R_T = 6{,}633\kohm$ (valor con el que la simulación alcanzó $I_Q = 20\mA$) se leyó en el punto de operación $V_{GG} = 7{,}372\V$, $V_2 = 1{,}650\V$, $I_{B1} = 24{,}7\uA$ e $I_{B2} = 49{,}8\uA$. La verificación con~\eqref{eq:vgg_cadena} da $1{,}650 + 2{,}735 + 2{,}986 = 7{,}371\V$, que coincide con la lectura. De la ecuación~\eqref{eq:vgg} se deduce, además, que el canal N del modelo requiere $V_{GS,N} \approx 7{,}372 - 3{,}370 - 0{,}04 = 3{,}96\V$.
+Donde el rango de resistencias se calcula:
 
-Con $R_B = 4{,}7\kohm$ y esas lecturas, la ecuación~\eqref{eq:rt} da $R_T \approx 2{,}9\kohm$ como primera estimación. Como el ajuste real depende de $V_2$ y de las corrientes de base de cada unidad, $R_T$ se implementa como $R_6 = 1{,}5\kohm$ fija en serie con un trimpot multivuelta $RV_2 = 5\kohm$, con el cursor unido a un extremo: si el contacto se interrumpe, $R_T$ queda en su valor máximo y $I_Q$ en su mínimo.
+\begin{align}
+    V_{BIAS,MOS} = 2V_{BE}\cdot \left(1+\frac{2R4}{R5}\right) \\
+    R5=\frac{2R4}{\dfrac{V_{BIAS,MOS}}{2V_{BE}}-1}
+\end{align}
 
-El valor final de $R_T = R_6 + RV_2$ con el que se alcanzó $I_Q = 20\mA$ en la simulación con $R_4 = R_8 = 1\kohm$ fue $R_T = \mathrm{XXX}\kohm$.
+Donde para ambos extremos se obtiene:
 
-\todo[inline]{Reemplazar XXX por el valor final de $R_T$ ($R_6 + RV_2$) obtenido en simulación para $I_Q = 20\mA$, y verificar que el rango $1{,}5$ a $6{,}5\kohm$ cubra la dispersión de $V_{GS(th)}$ del datasheet.}
+\begin{align}
+    R5_{V_{GS}=2V} = 4459 \Omega \\
+    R5_{V_{GS}=4V}= 1813 \Omega
+\end{align}
+
+Por lo que en la práctica se decidió usar un par resistencias en serie en $R5$, una fija de $1K5 \Omega$ y un trimpot de $5k \Omega$.
+
 
 \subsection{Excitador (R4, R8)}
-Las resistencias R4 y R8 son las cargas de colector de Q1 y Q2 y fijan la corriente de excitación. Con $15\V$ y $V_{G,\mathrm{pico}} \approx 10{,}8\V$ circulan unos $4\mA$ en el pico positivo con $1\kohm$, por encima del mínimo de $2\mA$ adoptado para mantener la conducción del transistor de control. La corriente que debe entregar el operacional es aproximadamente la diferencia entre las corrientes de emisor de Q1 y Q2 y en simulación alcanza unos $14\mA$ de pico a $6\V$ en la carga, bien por debajo de su corriente de cortocircuito. Un valor menor de $R_4$ y $R_8$ mejora la estabilidad pero aumenta esa corriente, de modo que $1\kohm$ es un compromiso. Estos resistores disipan hasta unos $0{,}3\W$ de forma instantánea, por lo que se emplean de $1/2\W$.
+Las resistencias excitadoras son las cargas de colector de Q1 y Q2 y fijan la corriente de excitación. Con $15\V$ y $V_{G,\mathrm{pico}} \approx 10{,}8\V$ circulan unos $4\mA$ en el pico positivo con $1\kohm$, por encima del mínimo de $2\mA$ adoptado para mantener la conducción del transistor de control. La corriente que debe entregar el operacional es aproximadamente la diferencia entre las corrientes de emisor de Q1 y Q2 y en simulación alcanza unos $15\mA$ de pico a $6\V$ en la carga, bien por debajo de su corriente de cortocircuito. Un valor menor de $R_4$ y $R_8$ mejora la estabilidad pero aumenta esa corriente, de modo que $1\kohm$ es un compromiso. Estos resistores disipan hasta unos $0{,}3\W$ de forma instantánea, por lo que se emplean de $1/2\W$.
 
 \subsection{Realimentación y compensación}
+Se decidió implementar una realimentación de doble lazo, ya que el circuito propuesto en la cátedra presentaba un pico de ganancia en frecuencias altas.
+
 La realimentación global se toma en la salida (nodo $V_o$, junto al selector de carga) mediante $R_{f1} = 4{,}7\kohm$ hacia la entrada inversora del excitador U1B, con $C_{f2} = 100\,\mathrm{pF}$ entre su salida y esa entrada. A baja frecuencia el lazo incluye toda la etapa de salida y reduce su distorsión; por encima de la frecuencia
 \begin{equation}
     f_z = \frac{1}{2\pi R_{f1}C_{f2}} \approx 339\,\mathrm{kHz}
 \end{equation}
-la realimentación pasa a tomarse de la salida del operacional, de modo que los polos de la compuerta de los MOSFET quedan fuera del lazo. Esta técnica de doble lazo eliminó el pico de $9\,\mathrm{dB}$ que presentaba la respuesta cerca de $2\,\mathrm{MHz}$ en la configuración inicial (Sección~\ref{sec:sim}). Además, se colocan resistores de $100\ohm$ en serie con cada compuerta (R9 y R10) para amortiguar oscilaciones parásitas. La combinación $R_{f1}$--$C_{f2}$ se eligió barriendo $R_{f}$ en simulación con $C_f$ fijo.
+la realimentación pasa a tomarse de la salida del operacional. Esta técnica de doble lazo eliminó el pico de $6\,\mathrm{dB}$ que presentaba la respuesta cerca de $2\,\mathrm{MHz}$ en la configuración inicial (Sección~\ref{sec:sim}). Además, se colocan resistores de $100\ohm$ en serie con cada compuerta (R9 y
+R10) para amortiguar oscilaciones parásitas, junto con capacitores de
+desacople de $100\nF$ (C10 y C11) entre cada drenador y masa para minimizar
+la inductancia de los rieles de alimentación en alta frecuencia. La
+combinación $R_{f1}$--$C_{f2}$ se eligió barriendo $R_{f}$ en simulación con
+$C_f$ fijo.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\textwidth]{imagenes/realimentacion.png}
+    \caption{Realimentación de doble lazo.}
+    \label{fig:multi}
+\end{figure}
 
 \subsection{Etapa de entrada}
 Para excitar el amplificador desde la salida de audio de una computadora se agregó una etapa con U1A. La ganancia no inversora es
 \begin{equation}
-    A_v = 1 + \frac{R_3}{R_1} = 1 + \frac{30\kohm}{10\kohm} = 4
+    A_v = 1 + \frac{R_3}{R_1} = 1 + \frac{33\kohm}{10\kohm} = 4,3
 \end{equation}
-de modo que $1\,\mathrm{V_{ef}}$ de entrada produce $4\,\mathrm{V_{ef}}$, necesarios para los $2\W$ en $8\ohm$. El capacitor $C_2 = 47\uF$ en serie con $R_1$ reduce a $1$ la ganancia en continua, con un polo en $1/(2\pi R_1C_2) = 0{,}34\Hz$, lo que limita el offset de salida. La entrada incluye: el capacitor de acople $C_1 = 4{,}7\uF$ con corte
+de modo que $\approx1,45\,\mathrm{V_{ef}}$ de entrada puedan amplificarse hasta los valores necesarios para los $2\W$ en $8\ohm$. El capacitor $C_2 = 47\uF$ en serie con $R_1$ reduce a $1$ la ganancia en continua, con un polo en $1/(2\pi R_1C_2) = 0{,}34\Hz$, lo que limita el offset de salida. La entrada incluye: el capacitor de acople $C_1 = 4{,}7\uF$ con corte
 \begin{equation}
     f_{L} = \frac{1}{2\pi\,R_{RV1}\,C_1} = \frac{1}{2\pi\cdot 10\kohm\cdot 4{,}7\uF} \approx 3{,}4\Hz
 \end{equation}
-un potenciómetro logarítmico $RV_1 = 10\kohm$ como control de volumen, y un filtro pasabajos contra interferencias de radiofrecuencia formado por $R_2 = 1\kohm$ y $C_3 = 330\,\mathrm{pF}$, con un corte de $\approx 138\,\mathrm{kHz}$ con el potenciómetro a media escala (impedancia de fuente de $2{,}5\kohm$) y $\approx 480\,\mathrm{kHz}$ con volumen máximo. $C_{f1} = 22\,\mathrm{pF}$ en paralelo con $R_3$ evita oscilaciones. Un selector (JP2) permite reemplazar esta etapa por una entrada externa.
+un potenciómetro logarítmico $RV_1 = 10\kohm$ como control de volumen, y un filtro pasabajos contra interferencias de radiofrecuencia formado por $R_2 = 1\kohm$ y $C_3 = 330\,\mathrm{pF}$, con un corte de $\approx 138\,\mathrm{kHz}$ con el potenciómetro a media escala (impedancia de fuente de $2{,}5\kohm$) y $\approx 480\,\mathrm{kHz}$ con volumen máximo. $C_{f1} = 22\,\mathrm{pF}$ en paralelo con $R_3$ evita oscilaciones. Un selector (JP2) permite reemplazar esta etapa por una entrada directa utilizada para incorporar señal con el generador de señales.
 
 \subsection{Disipador}
-Los cuatro transistores de potencia y excitación se montan sobre un único disipador, con aislación eléctrica individual, porque sus pestañas están a distinta tensión (drenajes a $\pm 15\V$ y colectores en los nodos de compuerta). La resistencia térmica disipador-ambiente necesaria para mantener $T_j \le 125\,\Celsius$ con $T_a = 40\,\Celsius$ resulta:
-\begin{equation}
-    R_{\theta SA} \le \frac{(T_j - T_a) - P_Q\,(R_{\theta JC} + R_{\theta CS})}{P_{\mathrm{tot}}}
-\end{equation}
-Con $P_Q \approx 2{,}9\W$ por MOSFET (señal más reposo), $P_{\mathrm{tot}} \approx 5{,}8\W$, $R_{\theta JC} \approx 1{,}15\,\Celsius/\W$ y $R_{\theta CS} \approx 1{,}5\,\Celsius/\W$ (aislante más pasta térmica):
-\begin{equation}
-    R_{\theta SA} \le \frac{85 - 2{,}9\cdot 2{,}65}{5{,}8} \approx 13\,\Celsius/\W
-\end{equation}
-Sin disipador, un TO-220 en aire libre tiene unos $62\,\Celsius/\W$ de $R_{\theta JA}$, lo que con $2{,}5$ a $3\W$ lleva la juntura a más de $150\,\Celsius$ de sobretemperatura, de modo que el disipador es necesario. Se adoptó un perfil de aluminio extruido ZD9 de $100\,\mathrm{mm}$ de largo, con aletas de unos $25\,\mathrm{mm}$ de altura y una resistencia térmica $R_{\theta SA} = 3{,}8\,\Celsius/\W$ según el proveedor (Fig.~\ref{fig:zd9}), muy por debajo de los $13\,\Celsius/\W$ requeridos. Con ese valor, las temperaturas estimadas del disipador y de las junturas son:
+Sin disipador, un encapsulado TO-220 tiene $R_{\theta JA} = 62\,\Celsius/\W$: con casi $3\W$ por transistor, la temperatura de juntura superaría los $175\,\Celsius$ máximos del fabricante, por lo que es necesario disipar calor~\cite{infineon_irf530n}. Se montan los cuatro transistores sobre un único disipador común con aislación eléctrica individual.
+
+Para el peor caso térmico se toma el IRF530N, que presenta mayor resistencia térmica juntura-cápsula ($R_{\theta JC} = 2{,}15\,\Celsius/\W$), junto con $R_{\theta CS} \approx 1{,}5\,\Celsius/\W$ (aislante más pasta térmica), $P_Q \approx 2{,}9\W$ por MOSFET y una potencia total $P_{\mathrm{tot}} \approx 5{,}8\W$~\cite{infineon_irf530n}. Para mantener $T_j \le 125\,\Celsius$ con $T_a = 40\,\Celsius$, el disipador debe cumplir:
 \begin{align}
-    T_{disip} &= T_a + P_{\mathrm{tot}}R_{\theta SA} = 40 + 5{,}8\cdot 3{,}8 \approx 62\,\Celsius \\
-    T_j &= T_{disip} + P_Q\,(R_{\theta JC} + R_{\theta CS}) \nonumber \\
-        &\approx 62 + 2{,}9\cdot 2{,}65 \approx 70\,\Celsius
+    R_{\theta SA} &\le \frac{(T_j - T_a) - P_Q\,(R_{\theta JC} + R_{\theta CS})}{P_{\mathrm{tot}}} \nonumber \\
+                  &= \frac{85 - 2{,}9\cdot 3{,}65}{5{,}8} \approx 12{,}8\,\Celsius/\W
 \end{align}
-con un amplio margen respecto de los $125\,\Celsius$ de diseño. La resistencia térmica del proveedor corresponde a convección natural en condiciones ideales, por lo que se verifica experimentalmente (Tabla~\ref{tab:temp_exp}).
 
-\begin{figure}[H]
-    \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Disipador ZD9 de $100\,\mathrm{mm}$ (perfil de aluminio con aletas de $25\,\mathrm{mm}$)}
-    \caption{Disipador ZD9 adoptado ($R_{\theta SA} = 3{,}8\,\Celsius/\W$ según el proveedor).}
-    \label{fig:zd9}
-\end{figure}
-
-\todo[inline]{Confirmar las dimensiones del ZD9: la publicación indica $57\times 23\times 100\,\mathrm{mm}$ y el dibujo del proveedor muestra anchos de $52$ y $26\,\mathrm{mm}$ con aletas de $25\,\mathrm{mm}$.}
+Se adoptó un perfil de aluminio ZD9 de $100\,\mathrm{mm}$ y aletas de $25\mathrm{mm}$ con $R_{\theta SA} \approx 3{,}8\,\Celsius/\W$ muy por debajo del límite requerido. Con este disipador, las temperaturas estimadas resultan:
+\begin{align}
+    T_{\mathrm{disip}} &= T_a + P_{\mathrm{tot}}\,R_{\theta SA} = 40 + 5{,}8\cdot 3{,}8 \approx 62\,\Celsius \\
+    T_j &= T_{\mathrm{disip}} + P_Q\,(R_{\theta JC} + R_{\theta CS}) \nonumber \\
+        &= 62 + 2{,}9\cdot 3{,}65 \approx 73\,\Celsius
+\end{align}
+con amplio margen respecto de los $125\,\Celsius$ de diseño.
 
 %=====================================================================
 \section{Diseño del Circuito Impreso}
-
-\subsection{Esquemático}
-La Fig.~\ref{fig:esquematico} muestra el esquemático completo en KiCad, que incluye la etapa de entrada, el excitador con la cadena de polarización y la etapa de salida con el selector JP1 entre una carga ficticia de $8\ohm$ (R13) y la bornera del parlante.
-
-\begin{figure*}[t]
-    \centering
-    \missingfigure[figwidth=0.9\textwidth]{Esquemático completo en KiCad: entrada con U1A, excitador U1B, polarización con Q1 y Q2, salida con Q3 y Q4, JP1 y J7}
-    \caption{Esquemático eléctrico completo del amplificador.}
-    \label{fig:esquematico}
-\end{figure*}
-
 \subsection{Lista de componentes}
 La Tabla~\ref{tab:componentes} resume los componentes finales. Los resistores son de película metálica al $1\%$ (o de carbón al $5\%$ para los de uso general), salvo los de potencia.
 
@@ -316,83 +282,91 @@ Disipador & ZD9, $100\,\mathrm{mm}$ ($3{,}8\,\Celsius/\W$) & Disipación común 
 }
 \end{table}
 
+\subsection{Esquemático}
+La Fig.~\ref{fig:esquematico} muestra el esquemático completo en KiCad, que incluye la etapa de entrada, el excitador con la cadena de polarización y la etapa de salida con el selector JP1 entre una carga ficticia de $8\ohm$ (R13) y la bornera del parlante.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth, height=0.36\textheight, keepaspectratio, trim=28mm 66mm 170mm 43mm, clip]{imagenes/amplificador_AB_mosfet.pdf}\\[2pt]
+    {\footnotesize (a) Entrada ($J_1$), control de volumen ($RV_1$) y etapa amplificadora ($U_{1\text{A}}$).}\\[6pt]
+    \includegraphics[width=\columnwidth, height=0.40\textheight, keepaspectratio, trim=115mm 66mm 149mm 43mm, clip]{imagenes/amplificador_AB_mosfet.pdf}\\[2pt]
+    {\footnotesize (b) Selector ($JP_2$), excitador ($U_{1\text{B}}$) y desacople de alimentación ($U_{1\text{C}}, C_4$--$C_7$).}
+    \caption{Esquemático eléctrico: etapa de entrada, excitador y desacople.}
+    \label{fig:esquematico}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth, trim=142mm 48mm 54mm 26mm, clip]{imagenes/amplificador_AB_mosfet.pdf}
+    \caption{Esquemático eléctrico: polarización ($Q_1, Q_2$), etapa de salida ($Q_3, Q_4$) y carga ($JP_1, J_7$).}
+    \label{fig:esquematico_salida}
+\end{figure}
+
+
 \subsection{Criterios de diseño}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Anchos de pista.} Las pistas que llevan la corriente de la carga y de los rieles hacia los drenajes ($\approx 0{,}75\A$ de pico) se trazaron de $2\,\mathrm{mm}$ en cobre de $1\,\mathrm{oz}$; las de señal, de $0{,}3$ a $0{,}5\,\mathrm{mm}$. Una pista de $65\,\mathrm{mm}$ de largo y $1{,}5\,\mathrm{mm}$ de ancho presenta unos $20\,\mathrm{m}\ohm$ ($0{,}25\%$ de la carga) y unos $65\nH$, despreciables en audio. La realimentación se toma del lado de la carga, de modo que la caída en la pista de salida queda dentro del lazo.
-    \item \textbf{Masa.} Se adoptó un plano de masa único. Como la corriente de la carga depende de la señal, la entrada de masa de la fuente se ubicó junto a la zona de potencia (cerca de C8, C9, C10, C11, J7 y R13), de modo que los retornos de alta corriente se cierran por un camino muy corto y circula por el lado de la señal sólo una fracción despreciable. Dada la baja potencia ($\approx 0{,}75\A$ de pico), esta solución resulta suficiente; la alternativa más estricta sería una masa en estrella con redes GND y GNDA separadas.
+    \item \textbf{Anchos de pista.} Las pistas que llevan la corriente de la carga y de los rieles hacia los drenajes ($\approx 0{,}75\A$ de pico) se trazaron de $1\,\mathrm{mm}$. Las de señal, de $0{,}8\mathrm{mm}$.
+    \item \textbf{Masa.} Se adoptó un plano de masa único. Como la corriente de la carga depende de la señal, la entrada de masa de la fuente se ubicó junto a la zona de potencia, de modo que los retornos de alta corriente se cierran por un camino muy corto y circula por el lado de la señal sólo una fracción despreciable. Dada la baja potencia ($\approx 0{,}75\A$ de pico), esta solución resulta suficiente.
     \item \textbf{Desacople.} Capacitores de $100\nF$ pegados a los pines de alimentación del TL082 y a los drenajes de Q3 y Q4, y electrolíticos de $10\uF$ y $470\uF$ para las frecuencias bajas.
     \item \textbf{Disipador.} Los transistores se ubicaron en una columna con las pestañas hacia el lado del disipador, cada BJT junto a su MOSFET para que el multiplicador siga la temperatura de los dispositivos de salida. Q1 y Q2, junto con Q3 y Q4, se aíslan con lámina de silicona o mica.
     \item \textbf{Seguridad.} Selector JP1 para probar con carga ficticia antes de conectar el parlante, puntos de prueba en R11 y R12 para medir $I_Q$, y fusibles de acción lenta en cada riel.
 \end{itemize}
 
-\todo[inline]{Confirmar la ubicación final de la entrada de masa de la fuente respecto de la zona de potencia y los fusibles y puntos de prueba efectivamente incluidos.}
-
-\begin{figure}[H]
-    \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Diseño del circuito impreso en KiCad (vista de pistas y plano de masa)}
-    \caption{Diseño del circuito impreso.}
-    \label{fig:pcb}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Vista 3D de la placa con el dibujo del disipador ZD9 sobre los transistores}
-    \caption{Vista 3D de la placa y ubicación del disipador.}
-    \label{fig:pcb3d}
-\end{figure}
 
 %=====================================================================
 \section{Simulación en LTspice}
 \label{sec:sim}
-Antes de la implementación se modeló el circuito en LTspice. Los designadores del esquema de simulación difieren de los del esquemático final (por ejemplo, en la simulación las resistencias de fuente y de carga se identifican con otros nombres), pero la topología y los valores son equivalentes.
+Antes de la implementación se modeló el circuito en LTspice.
 
-\todo[inline]{Unificar los designadores del esquema de LTspice con los del esquemático de KiCad (o aclarar la equivalencia en el pie de la figura).}
 
 \begin{figure}[H]
     \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Circuito simulado en LTspice (etapa de entrada, excitador y salida)}
-    \caption{Esquema de simulación en LTspice.}
-    \label{fig:ltspice_circuito}
+    \includegraphics[width=\columnwidth, height=0.22\textheight, keepaspectratio, trim=4mm 50mm 153mm 60mm, clip]{imagenes/amplilts.pdf}\\[2pt]
+    {\footnotesize (a) Etapa de entrada, control de volumen y preamplificador ($U_1$).}\\[3pt]
+    \includegraphics[width=\columnwidth, height=0.33\textheight, keepaspectratio, trim=145mm 37mm 44mm 36mm, clip]{imagenes/amplilts.pdf}\\[2pt]
+    {\footnotesize (b) Excitador ($U_2$), red de polarización ($Q_1, Q_2$) y etapa de salida ($M_1, M_2$).}
+    \caption{Esquemático de simulación en LTspice.}
+    \label{fig:esquematico_ltspice}
 \end{figure}
 
 \subsection{Respuesta en frecuencia (.ac)}
-Se ejecutó un barrido \texttt{.ac dec} de $0{,}1\Hz$ a $10\,\mathrm{MHz}$. El circuito de partida de la cátedra, con carga de $50\ohm$, presentó un pico de unos $9\,\mathrm{dB}$ cerca de $2\,\mathrm{MHz}$ y una fase que se aproxima a $-180^\circ$, indicio de un margen de fase muy bajo (Fig.~\ref{fig:ac_inicial}). Con $R_{f1}$--$C_{f2}$, resistores de compuerta de $100\ohm$ y $R_4 = R_8 = 1\kohm$, el pico desapareció: la respuesta es plana, con un escalón de $0{,}5\,\mathrm{dB}$ hacia $1\,\mathrm{MHz}$ y una caída con $-3\,\mathrm{dB}$ cerca de $2\,\mathrm{MHz}$ (Fig.~\ref{fig:ac_final}), sin sobreimpulso. Con una carga de $8\ohm$ y valores mayores de $R_4$ y $R_8$ ($2{,}2\kohm$) quedó un pico residual de $2$ a $3\,\mathrm{dB}$ que no se eliminaba variando $R_{f}$, porque el polo de compuerta se desplaza hacia abajo.
+Se ejecutó un barrido \texttt{.ac dec} de $0{,}1\Hz$ a $10\,\mathrm{MHz}$. La respuesta es plana, y una caída con $-3\,\mathrm{dB}$ cerca de $835\,\mathrm{KHz}$ (Fig.~\ref{fig:ac_final}), sin sobreimpulso y garantizando el ancho de banda en $20\mathrm{Hz}$ y $20\mathrm{KHz}$.
 
 \begin{figure}[H]
     \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Bode de la configuración inicial con pico de 9 dB}
-    \caption{Respuesta en frecuencia inicial (circuito de la cátedra).}
-    \label{fig:ac_inicial}
-\end{figure}
-
-\begin{figure}[H]
-    \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Bode del circuito final con $R_{f1}=4{,}7\,\mathrm{k\Omega}$, $C_{f2}=100\,\mathrm{pF}$, $R_4=R_8=1\,\mathrm{k\Omega}$ e $I_Q=20\,\mathrm{mA}$}
-    \caption{Respuesta en frecuencia con el lazo compensado.}
+    \includegraphics[width=0.49\textwidth]{imagenes/ac.png}
+    \caption{Respuesta en frecuencia simulada.}
     \label{fig:ac_final}
 \end{figure}
 
-\todo[inline]{Reemplazar las lecturas a ojo ($-3\,\mathrm{dB}$ cerca de $2\,\mathrm{MHz}$, escalón de $0{,}5\,\mathrm{dB}$) por los valores exactos medidos con cursores, e incluir el margen de fase si se midió la ganancia de lazo.}
+
 
 \subsection{Análisis transitorio (.tran)}
-Se simuló una senoidal de $1\,\mathrm{kHz}$ y $6\V$ de pico sobre la carga de $8\ohm$ ($P_L = 2{,}25\W$) y se verificó la ausencia de recorte. La corriente de salida del operacional resultó senoidal y limpia, con picos de unos $14\mA$ (Fig.~\ref{fig:iop}), por debajo de su límite.
+Se simuló una senoidal de $1\mathrm{Hz}$ y $20\,\mathrm{kHz}$ y $6\V$ de pico sobre la carga de $8\ohm$ ($P_L = 2{,}25\W$) y se verificó la ausencia de recorte. La corriente de salida del operacional resultó senoidal y limpia, con picos de unos $15\mA$ en el TL082(Fig.~\ref{fig:iop}), por debajo de su límite.
 
 \begin{figure}[H]
     \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Tensión de salida $V_o$ para $6\,\mathrm{V}$ de pico a $1\,\mathrm{kHz}$ sobre $8\,\Omega$}
-    \caption{Respuesta temporal simulada a plena potencia.}
+    \includegraphics[width=0.49\textwidth]{imagenes/simu20.png}
+    \caption{Respuesta temporal simulada a plena potencia y $20\mathrm{Hz}$.}
     \label{fig:ltspice_tran}
 \end{figure}
 
 \begin{figure}[H]
     \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Corriente de salida del operacional (U1:OUT) durante el transitorio}
+    \includegraphics[width=0.49\textwidth]{imagenes/simu20k.png}
+    \caption{Respuesta temporal simulada a plena potencia y $20\mathrm{KHz}$.}
+    \label{fig:ltspice_tran}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.49\textwidth]{imagenes/corrienteao.png}
     \caption{Corriente de salida del operacional a plena potencia.}
     \label{fig:iop}
 \end{figure}
 
 \subsection{Distorsión armónica (.four)}
-La distorsión se midió con \texttt{.four} sobre $V_o$, sobre períodos ya asentados y con \texttt{reltol} reducido a $10^{-6}$ para que el error numérico del integrador no enmascare valores del orden de $0{,}01\%$. La Tabla~\ref{tab:thd_sim} resume los resultados para el excitador alimentado directamente.
+La distorsión se midió con \texttt{.four} sobre $V_o$. La Tabla~\ref{tab:thd_sim} resume los resultados para el excitador alimentado directamente.
 
 \begin{table}[H]
 \centering
@@ -400,32 +374,43 @@ La distorsión se midió con \texttt{.four} sobre $V_o$, sobre períodos ya asen
 \label{tab:thd_sim}
 \begin{tabular}{@{}ccc@{}}
 \toprule
-$f\,[\mathrm{kHz}]$ & $V_{o,p}\,[\V]$ & THD $[\%]$ \\ \midrule
-$1$  & $0{,}5$ & $0{,}0089$ \\
-$1$  & $6$     & $0{,}0094$ \\
-$20$ & $0{,}5$ & $0{,}176$ \\
-$20$ & $6$     & $0{,}181$ \\ \bottomrule
+$f\,[\mathrm{Hz}]$ & $V_{o,p}\,[\V]$ & THD $[\%]$ \\ \midrule
+$20$  & $0{,}5$ & $0{,}0089$ \\
+$20$  & $0{,}5$ & $0{,}0089$ \\
+$1k$  & $0{,}5$ & $0{,}0089$ \\
+$1k$  & $6$     & $0{,}0094$ \\
+$20k$ & $0{,}5$ & $0{,}176$ \\
+$20k$ & $6$     & $0{,}181$ \\ \bottomrule
 \end{tabular}
 \end{table}
 
 El THD es prácticamente independiente de la amplitud y crece unas $20$ veces entre $1$ y $20\,\mathrm{kHz}$, lo esperable cuando la distorsión residual de la etapa de salida se reduce en proporción a la ganancia de lazo, que cae como $1/f$. Como todos los armónicos de una señal de $20\,\mathrm{kHz}$ caen fuera de la banda audible, esa cifra es conservadora. Son valores ideales: el simulador no incluye tolerancias, ruido de fuente ni la distorsión real del operacional, por lo que en el montaje real se esperan valores mayores.
 
+
+\subsection{Medición de potencia}
+En la simulcion se idio la potencia disipada en los componenetes. \ref{tab:pot_sim}
+
 \begin{table}[H]
-\centering
-\caption{THD simulado en función de la corriente de reposo (a completar).}
-\label{tab:thd_iq_sim}
-\begin{tabular}{@{}cc@{}}
-\toprule
-$I_Q\,[\mathrm{mA}]$ & THD $[\%]$ ($1\,\mathrm{kHz}$, $0{,}5\,\mathrm{V_p}$) \\ \midrule
-$0$  & --- \\
-$10$ & --- \\
-$20$ & --- \\
-$40$ & --- \\ \bottomrule
-\end{tabular}
+    \centering
+    \caption{Balance de potencias y rendimiento obtenidos en simulación ($R_L = 8\,\Omega$, $f = 1\,\text{kHz}$).}
+    \label{tab:pot_sim}
+    \begin{tabular}{@{}lcc@{}}
+        \toprule
+        \textbf{Magnitud} & \textbf{Símbolo} & \textbf{Valor simulado} \\
+        \midrule
+        Potencia en la carga ($R_3$)            & $P_L$            & $2{,}224\,\text{W}$ \\
+        Potencia fuente positiva ($+15\,\text{V}$) & $P_{V_{DD}}$     & $3{,}984\,\text{W}$ \\
+        Potencia fuente negativa ($-15\,\text{V}$) & $P_{V_{EE}}$     & $3{,}984\,\text{W}$ \\
+        Potencia total de alimentación          & $P_S$            & $7{,}968\,\text{W}$ \\
+        Disipación en $M_1$ (IRF530N)           & $P_{M1}$         & $2{,}353\,\text{W}$ \\
+        Disipación en $M_2$ (IRF9530N)          & $P_{M2}$         & $2{,}352\,\text{W}$ \\
+        Disipación conjunta en MOSFET           & $P_{Q,\text{tot}}$ & $4{,}705\,\text{W}$ \\
+        Pérdidas en etapas auxiliares y $R_S$   & $P_{\text{aux}}$ & $1{,}039\,\text{W}$ \\
+        \midrule
+\textbf{Rendimiento del conjunto}       & $\eta$           & \textbf{27,91\%} \\
+        \bottomrule
+    \end{tabular}
 \end{table}
-
-\todo[inline]{Completar la Tabla~\ref{tab:thd_iq_sim} con el barrido de $I_Q$ (moviendo el trimpot), que muestra el efecto de la corriente de reposo sobre la distorsión de cruce, y repetir el THD con la etapa de entrada (U1A, ganancia 4) incluida y con los modelos finales.}
-
 %=====================================================================
 \section{Desarrollo Experimental y Mediciones}
 
@@ -617,23 +602,14 @@ Se diseñó, simuló y se construyó un amplificador de potencia clase AB con sa
 
 \begin{thebibliography}{9}
 \bibitem{apunte_ea2}
-Cátedra de Electrónica Aplicada II, \textit{Etapas de salida clase B/AB: seguidores complementarios con transistores bipolares y MOSFET}, Apunte de estudio y ejercicios de diseño, UTN-FRC.
-\bibitem{ir_irf540n}
-Infineon Technologies, \textit{IRF540N HEXFET Power MOSFET}, Hoja de datos técnicos.
-\bibitem{ir_irf9540n}
-Infineon Technologies, \textit{IRF9540N HEXFET Power MOSFET}, Hoja de datos técnicos.
-\bibitem{vishay_irf9530}
-Vishay Siliconix, \textit{IRF530 y IRF9530 Power MOSFET}, Hojas de datos técnicos (modelos empleados en simulación).
-\bibitem{onsemi_bd139}
-onsemi, \textit{BD135, BD137, BD139 NPN Epitaxial Silicon Transistors} y familia complementaria BD136, BD138, BD140, Hojas de datos técnicos.
+Cátedra de Electrónica Aplicada II, \textit{Etapas de salida clase B/AB: seguidores complementarios con transistores bipolares y MOSFET: apunte de estudio y ejercicios de diseño}, Facultad Regional Córdoba, Universidad Tecnológica Nacional (UTN-FRC)[cite: 9].
+\bibitem{st_bd139_bd140}
+STMicroelectronics, \textit{BD135-BD136-BD139-BD140: Complementary Low Voltage Transistor}, Rev.~5, mayo de 2008[cite: 20].
+\bibitem{infineon_irf530n}
+Infineon Technologies AG, \textit{IRF530NPbF: HEXFET Power MOSFET}, Rev.~2.1, 17 de julio de 2026[cite: 38, 45].
+\bibitem{infineon_irf9530n}
+Infineon Technologies AG, \textit{IRF9530NPbF: HEXFET Power MOSFET}, Rev.~2.1, 27 de julio de 2026[cite: 47, 54].
 \bibitem{ti_tl082}
 Texas Instruments, \textit{TL08xx FET-Input Operational Amplifiers}, Hoja de datos técnicos.
-\bibitem{adi_adtl082}
-Analog Devices, \textit{ADTL082}, Hoja de datos técnicos.
-\bibitem{sedra}
-A.~S.~Sedra, K.~C.~Smith, T.~C.~Carusone y V.~Gaudet, \textit{Microelectronic Circuits}, 8.ª ed., Oxford University Press, cap.~12.
-\bibitem{razavi}
-B.~Razavi, \textit{Fundamentals of Microelectronics}, 3.ª ed., Wiley, 2021, unidad 14.
 \end{thebibliography}
-
 \end{document}

@@ -1,0 +1,6 @@
+LTspice
+IRF530N
+MOSFET
+IRF9530N
+trimpot
+capacitores

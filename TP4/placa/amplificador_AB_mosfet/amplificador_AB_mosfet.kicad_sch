@@ -5796,7 +5796,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "8"
+		(property "Value" "8,2"
 			(at 205.74 99.0599 0)
 			(show_name no)
 			(do_not_autoplace no)
