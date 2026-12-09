@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1796415649.17656 "c:/Users/manul/Desktop/4to año/electronicaAplicadaII/TP4/informe/informe_tp_amplificador_clase_ab.tex" "build/informe_tp_amplificador_clase_ab.pdf" "informe_tp_amplificador_clase_ab" 1796415652.07734 0
+["pdflatex"] 1796849289.75085 "c:/Users/manul/Desktop/4to año/electronicaAplicadaII/TP4/informe/informe_tp_amplificador_clase_ab.tex" "build/informe_tp_amplificador_clase_ab.pdf" "informe_tp_amplificador_clase_ab" 1796849292.92295 0
   "C:/Users/manul/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map" 1795998763 164858 1926c8d7bd1823f0c8393a5c0272d2d9 ""
   "C:/Users/manul/AppData/Local/MiKTeX/fonts/tfm/public/rsfs/rsfs10.tfm" 1751378669 688 37338d6ab346c2f1466b29e195316aa4 ""
   "C:/Users/manul/AppData/Local/MiKTeX/miktex/data/le/pdftex/pdflatex.fmt" 1728002354 24228329 12943edaca0cb3d2910ccc3509455c9a ""
@@ -259,18 +259,22 @@
   "C:/Users/manul/AppData/Local/Programs/Paquete_Latex/tex/latex/url/url.sty" 1388490452 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "C:/Users/manul/AppData/Local/Programs/Paquete_Latex/tex/latex/xcolor/xcolor.sty" 1700127522 55487 80a65caedd3722f4c20a14a69e785d8f ""
   "C:/Users/manul/AppData/Local/Programs/Paquete_Latex/tex/latex/xkeyval/xkeyval.sty" 1656236919 4937 4ce600ce9bd4ec84d0250eb6892fcf4f ""
-  "build/informe_tp_amplificador_clase_ab.aux" 1796415651 16208 00dab4e5e0cab9909b35c6901058f8e7 "pdflatex"
-  "build/informe_tp_amplificador_clase_ab.out" 1796415651 6728 dce2c4ee3f27da5f8aa8e3f8d4ddb768 "pdflatex"
-  "c:/Users/manul/Desktop/4to año/electronicaAplicadaII/TP4/informe/informe_tp_amplificador_clase_ab.tex" 1796415645 39638 8e8afba3cba4a743108446c490bc4963 ""
+  "build/informe_tp_amplificador_clase_ab.aux" 1796849292 11524 49a1d2d3842bdc18e3c9ef25e9c7f947 "pdflatex"
+  "build/informe_tp_amplificador_clase_ab.out" 1796849292 6605 9b0df0c7580d1aac6f2917d8179d3d8f "pdflatex"
+  "c:/Users/manul/Desktop/4to año/electronicaAplicadaII/TP4/informe/informe_tp_amplificador_clase_ab.tex" 1796849289 30975 cfe6e079f6a465cdf135d3acb3b38e83 ""
   "imagenes/ac.png" 1796412433 23516 af07a2748fe1cd8b01e4f72406c0a9b1 ""
   "imagenes/amplificador_AB_mosfet.pdf" 1796410520 61805 eb8a75e8dda6b5780441b5ad64230df5 ""
   "imagenes/amplilts.pdf" 1796411637 155484 d4b7cb16b45ea75033a0ffba053a0032 ""
   "imagenes/corrienteao.png" 1796413244 20407 fb76b59d81a3140dd06c53fa33b26b81 ""
+  "imagenes/crucebaja.jpeg" 1796785867 127858 f348f934b2af3f546b9f7651e813eeb3 ""
   "imagenes/multiplicador.png" 1796406579 8035 d442b62a754dc08733b78fc793baffe7 ""
+  "imagenes/plenaa1k.jpeg" 1796785724 71861 d38e5e920b11605a8b4ee8f8615a9aa5 ""
+  "imagenes/prueba20.jpeg" 1796786817 101179 dc957cfdfac4720b0ae02c5442cec50a ""
+  "imagenes/prueba20k.jpeg" 1796786835 130620 057badc2d2a6764937b71784afeb8713 ""
   "imagenes/realimentacion.png" 1796407773 7066 7a3919efa7a6f24d9c7ccdad54664cf1 ""
   "imagenes/simu20.png" 1796412976 19914 b57064ee37fddea16fbdc1a54c95e530 ""
   "imagenes/simu20k.png" 1796413118 18526 f855f9fc4457d6a748ea66275e5fb366 ""
-  "informe_tp_amplificador_clase_ab.tex" 1796415645 39638 8e8afba3cba4a743108446c490bc4963 ""
+  "informe_tp_amplificador_clase_ab.tex" 1796849289 30975 cfe6e079f6a465cdf135d3acb3b38e83 ""
   "plantilla.cls" 1796148944 3116 76624853ffa517287d710c07eeea1f80 ""
   (generated)
   "build/informe_tp_amplificador_clase_ab.aux"

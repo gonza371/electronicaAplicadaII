@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.10.3)  4 DEC 2026 17:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (MiKTeX 24.1) (preloaded format=pdflatex 2024.10.3)  9 DEC 2026 17:48
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -911,13 +911,13 @@ Underfull \vbox (badness 2865) has occurred while \output is active []
 
 
 ]
-<imagenes/multiplicador.png, id=174, 124.0635pt x 257.16075pt>
+<imagenes/multiplicador.png, id=162, 124.0635pt x 257.16075pt>
 File: imagenes/multiplicador.png Graphic file (type png)
 <use imagenes/multiplicador.png>
 Package pdftex.def Info: imagenes/multiplicador.png  used on input line 175.
 (pdftex.def)             Requested size: 103.19843pt x 213.91031pt.
  [2]
-<imagenes/realimentacion.png, id=196, 198.7425pt x 156.585pt>
+<imagenes/realimentacion.png, id=184, 198.7425pt x 156.585pt>
 File: imagenes/realimentacion.png Graphic file (type png)
 <use imagenes/realimentacion.png>
 Package pdftex.def Info: imagenes/realimentacion.png  used on input line 216.
@@ -928,7 +928,7 @@ Underfull \hbox (badness 2512) in paragraph at lines 233--234
  []
 
 [3 <./imagenes/multiplicador.png> <./imagenes/realimentacion.png>]
-<imagenes/amplificador_AB_mosfet.pdf, id=216, 845.0531pt x 597.52838pt>
+<imagenes/amplificador_AB_mosfet.pdf, id=204, 845.0531pt x 597.52838pt>
 File: imagenes/amplificador_AB_mosfet.pdf Graphic file (type pdf)
 <use imagenes/amplificador_AB_mosfet.pdf>
 Package pdftex.def Info: imagenes/amplificador_AB_mosfet.pdf  used on input line 290.
@@ -947,7 +947,7 @@ Underfull \vbox (badness 10000) has occurred while \output is active []
  [4 <./imagenes/amplificador_AB_mosfet.pdf>]
 
 pdfTeX warning: pdflatex (file ./imagenes/amplilts.pdf): PDF inclusion: found PDF version <1.7>, but at most version <1.5> allowed
-<imagenes/amplilts.pdf, id=480, 845.07724pt x 597.55246pt>
+<imagenes/amplilts.pdf, id=468, 845.07724pt x 597.55246pt>
 File: imagenes/amplilts.pdf Graphic file (type pdf)
 <use imagenes/amplilts.pdf>
 Package pdftex.def Info: imagenes/amplilts.pdf  used on input line 324.
@@ -960,7 +960,7 @@ LaTeX Font Info:    Trying to load font information for OT1+pcr on input line 33
 (C:\Users\manul\AppData\Local\Programs\Paquete_Latex\tex/latex/psnfss\ot1pcr.fd
 File: ot1pcr.fd 2001/06/04 font definitions for OT1/pcr.
 )
-<imagenes/ac.png, id=484, 558.888pt x 475.17525pt>
+<imagenes/ac.png, id=472, 558.888pt x 475.17525pt>
 File: imagenes/ac.png Graphic file (type png)
 <use imagenes/ac.png>
 Package pdftex.def Info: imagenes/ac.png  used on input line 337.
@@ -974,7 +974,7 @@ Overfull \hbox (0.84283pt too wide) in paragraph at lines 337--338
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
  [5 <./imagenes/amplilts.pdf>]
-<imagenes/simu20.png, id=514, 563.706pt x 476.982pt>
+<imagenes/simu20.png, id=502, 563.706pt x 476.982pt>
 File: imagenes/simu20.png Graphic file (type png)
 <use imagenes/simu20.png>
 Package pdftex.def Info: imagenes/simu20.png  used on input line 349.
@@ -984,7 +984,7 @@ Overfull \hbox (0.84283pt too wide) in paragraph at lines 349--350
  [][] 
  []
 
-<imagenes/simu20k.png, id=515, 570.33075pt x 481.8pt>
+<imagenes/simu20k.png, id=503, 570.33075pt x 481.8pt>
 File: imagenes/simu20k.png Graphic file (type png)
 <use imagenes/simu20k.png>
 Package pdftex.def Info: imagenes/simu20k.png  used on input line 356.
@@ -997,7 +997,7 @@ Overfull \hbox (0.84283pt too wide) in paragraph at lines 356--357
 
 Underfull \vbox (badness 10000) has occurred while \output is active []
 
-<imagenes/corrienteao.png, id=516, 564.30824pt x 476.982pt>
+<imagenes/corrienteao.png, id=504, 564.30824pt x 476.982pt>
 File: imagenes/corrienteao.png Graphic file (type png)
 <use imagenes/corrienteao.png>
 Package pdftex.def Info: imagenes/corrienteao.png  used on input line 363.
@@ -1007,16 +1007,34 @@ Overfull \hbox (0.84283pt too wide) in paragraph at lines 363--364
  [][] 
  []
 
+Package hyperref Info: bookmark level for unknown todo defaults to 0 on input line 401.
 [6 <./imagenes/ac.png> <./imagenes/simu20.png> <./imagenes/simu20k.png> <./imagenes/corrienteao.png>]
-Package hyperref Info: bookmark level for unknown todo defaults to 0 on input line 417.
- [7]
-Underfull \vbox (badness 10000) has occurred while \output is active []
+<imagenes/plenaa1k.jpeg, id=518, 483.30562pt x 359.84438pt>
+File: imagenes/plenaa1k.jpeg Graphic file (type jpg)
+<use imagenes/plenaa1k.jpeg>
+Package pdftex.def Info: imagenes/plenaa1k.jpeg  used on input line 447.
+(pdftex.def)             Requested size: 232.19843pt x 172.88257pt.
+<imagenes/crucebaja.jpeg, id=519, 620.3175pt x 465.23813pt>
+File: imagenes/crucebaja.jpeg Graphic file (type jpg)
+<use imagenes/crucebaja.jpeg>
+Package pdftex.def Info: imagenes/crucebaja.jpeg  used on input line 456.
+(pdftex.def)             Requested size: 232.19843pt x 174.14441pt.
+<imagenes/prueba20.jpeg, id=520, 606.76688pt x 460.72125pt>
+File: imagenes/prueba20.jpeg Graphic file (type jpg)
+<use imagenes/prueba20.jpeg>
+Package pdftex.def Info: imagenes/prueba20.jpeg  used on input line 466.
+(pdftex.def)             Requested size: 232.19843pt x 176.31317pt.
+<imagenes/prueba20k.jpeg, id=521, 651.18282pt x 486.31688pt>
+File: imagenes/prueba20k.jpeg Graphic file (type jpg)
+<use imagenes/prueba20k.jpeg>
+Package pdftex.def Info: imagenes/prueba20k.jpeg  used on input line 473.
+(pdftex.def)             Requested size: 252.84283pt x 188.8243pt.
 
+Overfull \hbox (0.84283pt too wide) in paragraph at lines 473--474
+ [][] 
+ []
 
-
-LaTeX Warning: Reference `tab:thd_iq_sim' on page 8 undefined on input line 589.
-
-[8] [9] (c:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP4\informe\build\informe_tp_amplificador_clase_ab.aux
+[7 <./imagenes/plenaa1k.jpeg> <./imagenes/crucebaja.jpeg> <./imagenes/prueba20.jpeg>] [8 <./imagenes/prueba20k.jpeg>] (c:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP4\informe\build\informe_tp_amplificador_clase_ab.aux
 LaTeX Info: Redefining \. on input line 14.
 LaTeX Info: Redefining \% on input line 14.
 )
@@ -1026,26 +1044,23 @@ L3 programming layer <2024-01-04>
  ***********
 
 
-LaTeX Warning: There were undefined references.
-
-
 LaTeX Warning: There were multiply-defined labels.
 
 Package rerunfilecheck Info: File `informe_tp_amplificador_clase_ab.out' has not changed.
-(rerunfilecheck)             Checksum: DCE2C4EE3F27DA5F8AA8E3F8D4DDB768;6728.
+(rerunfilecheck)             Checksum: 9B0DF0C7580D1AAC6F2917D8179D3D8F;6605.
  ) 
 Here is how much of TeX's memory you used:
- 53463 strings out of 474486
- 1374104 string characters out of 5740472
- 2117395 words of memory out of 5000000
- 74945 multiletter control sequences out of 15000+600000
- 634418 words of font info for 188 fonts, out of 8000000 for 9000
+ 53435 strings out of 474486
+ 1373946 string characters out of 5740472
+ 2113666 words of memory out of 5000000
+ 74934 multiletter control sequences out of 15000+600000
+ 632080 words of font info for 183 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 99i,15n,107p,1049b,839s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,15n,107p,896b,791s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/courier/ucrr8a.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/symbol/usyr.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/symbol/usyr.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/times/utmb8a.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/times/utmr8a.pfb><C:/Users/manul/AppData/Local/Programs/Paquete_Latex/fonts/type1/urw/times/utmri8a.pfb>
-Output written on "c:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP4\informe\build\informe_tp_amplificador_clase_ab.pdf" (9 pages, 498911 bytes).
+Output written on "c:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP4\informe\build\informe_tp_amplificador_clase_ab.pdf" (8 pages, 913071 bytes).
 PDF statistics:
- 655 PDF objects out of 1000 (max. 8388607)
- 114 named destinations out of 1000 (max. 500000)
- 363 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 622 PDF objects out of 1000 (max. 8388607)
+ 102 named destinations out of 1000 (max. 500000)
+ 359 words of extra memory for PDF output out of 10000 (max. 10000000)
 

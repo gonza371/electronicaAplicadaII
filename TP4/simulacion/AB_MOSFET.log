@@ -1,49 +1,16 @@
 LTspice 24.1.6 for Windows
 Circuit: C:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP4\simulacion\AB_MOSFET.net
-Start Time: Fri Dec  4 17:06:13 2026
-solver = Normal
+Start Time: Wed Dec  9 16:58:55 2026
+Options: noopiter gminsteps=0 cshunt=1e-15 gshunt=1e-12 reltol=0.005
+solver = Alternate
 Maximum thread count: 16
 tnom = 27
 temp = 27
 method = trap
-Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
-Starting Gmin stepping
-Gmin = 10
-Gmin = 1.07374
-vernier = 0.5
-vernier = 0.25
-vernier = 0.125
-vernier = 0.0625
-Gmin = 1.08884
-vernier = 0.03125
-vernier = 0.015625
-Gmin = 1.03922
-vernier = 0.0078125
-vernier = 0.00390625
-Gmin = 1.02313
-vernier = 0.00520833
-vernier = 0.00260417
-Gmin = 1.01616
-vernier = 0.00347222
-vernier = 0.00173611
-vernier = 0.00231481
-Gmin = 1.01205
-vernier = 0.00115741
-vernier = 0.00154321
-vernier = 0.000771604
-Gmin = 1.0104
-vernier = 0.00102881
-Gmin = 1.00812
-vernier = 0.000514403
-vernier = 0.00068587
-Gmin = 1.00704
-vernier = 0.000514403
-vernier = 0.00068587
-vernier = 0.000514402
-Gmin = 1.00622
-Gmin = 0
-Gmin stepping failed
-
+reltol = 0.005
+noOpIter = true
+Direct Newton iteration for .op point skipped.
+Gmin stepping method for .op point skipped.
 Starting source stepping with srcstepmethod=0
 Source Step = 3.0303%
 Source Step = 33.3333%
@@ -51,9 +18,7 @@ Source Step = 63.6364%
 Source Step = 93.9394%
 Source stepping succeeded in finding the operating point.
 
-
-Simulation stopped by user.
-Total elapsed time: 4.521 seconds.
+Total elapsed time: 0.795 seconds.
 
 Files loaded:
 C:\Users\manul\Desktop\4to año\electronicaAplicadaII\TP4\simulacion\AB_MOSFET.net

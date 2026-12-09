@@ -365,27 +365,6 @@ Se simuló una senoidal de $1\mathrm{Hz}$ y $20\,\mathrm{kHz}$ y $6\V$ de pico s
     \label{fig:iop}
 \end{figure}
 
-\subsection{Distorsión armónica (.four)}
-La distorsión se midió con \texttt{.four} sobre $V_o$. La Tabla~\ref{tab:thd_sim} resume los resultados para el excitador alimentado directamente.
-
-\begin{table}[H]
-\centering
-\caption{Distorsión armónica total simulada ($I_Q=20\mA$, $R_L = 8\ohm$).}
-\label{tab:thd_sim}
-\begin{tabular}{@{}ccc@{}}
-\toprule
-$f\,[\mathrm{Hz}]$ & $V_{o,p}\,[\V]$ & THD $[\%]$ \\ \midrule
-$20$  & $0{,}5$ & $0{,}0089$ \\
-$20$  & $0{,}5$ & $0{,}0089$ \\
-$1k$  & $0{,}5$ & $0{,}0089$ \\
-$1k$  & $6$     & $0{,}0094$ \\
-$20k$ & $0{,}5$ & $0{,}176$ \\
-$20k$ & $6$     & $0{,}181$ \\ \bottomrule
-\end{tabular}
-\end{table}
-
-El THD es prácticamente independiente de la amplitud y crece unas $20$ veces entre $1$ y $20\,\mathrm{kHz}$, lo esperable cuando la distorsión residual de la etapa de salida se reduce en proporción a la ganancia de lazo, que cae como $1/f$. Como todos los armónicos de una señal de $20\,\mathrm{kHz}$ caen fuera de la banda audible, esa cifra es conservadora. Son valores ideales: el simulador no incluye tolerancias, ruido de fuente ni la distorsión real del operacional, por lo que en el montaje real se esperan valores mayores.
-
 
 \subsection{Medición de potencia}
 En la simulcion se idio la potencia disipada en los componenetes. \ref{tab:pot_sim}
@@ -414,10 +393,8 @@ En la simulcion se idio la potencia disipada en los componenetes. \ref{tab:pot_s
 %=====================================================================
 \section{Desarrollo Experimental y Mediciones}
 
-\todo[inline]{Ajustar el procedimiento de cada subsección a lo efectivamente realizado en el laboratorio e indicar el instrumental utilizado (osciloscopio, generador, fuente, multímetro).}
 
 \subsection{Montaje y verificación previa}
-Antes de energizar se verificó con el multímetro la continuidad de cada conexión, la ausencia de cortocircuito entre los rieles y GND, la polaridad de los capacitores electrolíticos y, con el óhmetro, que la pestaña de cada transistor estuviera aislada del disipador. La primera energización se realizó con la fuente limitada en corriente, el selector JP1 en la carga ficticia y $RV_2$ en el máximo (corriente de reposo mínima).
 
 \begin{figure}[H]
     \centering
@@ -427,137 +404,76 @@ Antes de energizar se verificó con el multímetro la continuidad de cada conexi
 \end{figure}
 
 \subsection{Ajuste de la corriente de reposo}
-Sin señal en la entrada, se redujo $RV_2$ de forma gradual hasta medir $20\mV$ sobre cada resistor de fuente de $1\ohm$ (R11 y R12), correspondientes a $I_Q = 20\mA$. Se midió además la tensión continua de salida (offset) y se repitió la medición de $I_Q$ con el circuito caliente (Tabla~\ref{tab:iq_exp}).
+Sin señal en la entrada, se ajusto $RV_2$ de forma gradual hasta medir $20\mV$ sobre cada resistor de fuente de $1\ohm$ (R11 y R12) con el circuito caliente.
 
-\begin{table}[H]
-\centering
-\caption{Corriente de reposo medida.}
-\label{tab:iq_exp}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}lcccc@{}}
-\toprule
-\textbf{Condición} & $V_{R11}\,[\mathrm{mV}]$ & $V_{R12}\,[\mathrm{mV}]$ & $I_Q\,[\mathrm{mA}]$ & Offset $[\mathrm{mV}]$ \\ \midrule
-En frío ($t=0$) & --- & --- & --- & --- \\
-Después de $\ldots$ min & --- & --- & --- & --- \\ \bottomrule
-\end{tabular}%
-}
-\end{table}
+\begin{equation*}
+    V_{R11}= 20,06\mathrm{mV}
+\end{equation*}
 
-\todo[inline]{Completar la Tabla~\ref{tab:iq_exp} e indicar el valor al que se llevó $RV_2$, la tensión de alimentación real y si fue necesario reajustar $I_Q$ en caliente.}
+\begin{equation*}
+    V_{R12}= 20,06\mathrm{mV}
+\end{equation*}
+
+Por lo que:
+
+\begin{equation}
+    I_Q=20,06 \mathrm{mA}
+\end{equation}
 
 \subsection{Potencia en la carga y recorte}
-Con la carga ficticia de $8\ohm$ y una senoidal de $1\,\mathrm{kHz}$, se aumentó la amplitud hasta alcanzar $V_{o,p} = 6\V$ y se verificó la ausencia de recorte; se registraron la tensión eficaz en la carga, la potencia calculada $P_L = V_{o,rms}^2/R_L$ y el consumo de las fuentes (Tabla~\ref{tab:pot_exp}).
+Con la carga ficticia de $8,2\ohm$ y una senoidal de $1\,\mathrm{kHz}$, se alimentó con $V_{o,p} = 6\V$ y se verificó la ausencia de recorte; se registraron la tensión eficaz en la carga, la potencia calculada $P_L = V_{o,rms}^2/R_L$ y el consumo de las fuentes.
 
-\begin{table}[H]
-\centering
-\caption{Potencia en la carga y consumo.}
-\label{tab:pot_exp}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}cccccc@{}}
-\toprule
-$V_{in}\,[\mathrm{V_{ef}}]$ & $V_{o,p}\,[\V]$ & $V_{o,rms}\,[\V]$ & $P_L\,[\W]$ & $P_S\,[\W]$ & $\eta\,[\%]$ \\ \midrule
---- & --- & --- & --- & --- & --- \\
---- & --- & --- & --- & --- & --- \\
---- & $6$ & --- & --- & --- & --- \\ \bottomrule
-\end{tabular}%
-}
-\end{table}
+\begin{align}
+    Vrms_{RL} = 4,205\V \\
+    P_L = \frac{\left(4,205\V\right)^2}{8,2 \Omega}= 2,15\mathrm{W}
+\end{align}
 
-\todo[inline]{Completar la Tabla~\ref{tab:pot_exp} (incluyendo la amplitud máxima sin recorte y la potencia máxima) y agregar las capturas de osciloscopio.}
+\begin{align}
+    I_{VDD} &= 238,6mA \\
+    I_{VEE} &= -238,6mA \\
+    P_{VDD}=P_{VEE} &=15V\cdot 238,6mA= 3,579W \\
+    P_s &= 7,158W
+\end{align}
+
+Por lo tanto el rendimiento es:
+
+\begin{equation}
+    \eta= 30,06\%
+\end{equation}
+
 
 \begin{figure}[H]
     \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Captura de osciloscopio de $V_o$ a plena potencia ($1\,\mathrm{kHz}$, $8\,\Omega$)}
+    \includegraphics[width=0.45\textwidth]{imagenes/plenaa1k.jpeg}
     \caption{Tensión de salida medida a plena potencia.}
     \label{fig:osc_plena}
 \end{figure}
 
+Para verificar si hay existencia de distorsión por cruce se comparó una entrada de baja tensión de $300\mathrm{V_{pap}}$ a $1\mathrm{KHz}$ y se comparó con la salida.
+
 \begin{figure}[H]
     \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Captura del cruce por cero ampliado con $I_Q=20\,\mathrm{mA}$}
+    \includegraphics[width=0.45\textwidth]{imagenes/crucebaja.jpeg}
     \caption{Comportamiento alrededor del cruce por cero.}
     \label{fig:osc_cruce}
 \end{figure}
 
-\subsection{Respuesta en frecuencia}
-Se aplicó una señal de amplitud constante y se realizó un barrido discreto de frecuencia, registrando $V_{out}$ y calculando $G = V_{out}/V_{in}$ en cada punto (Tabla~\ref{tab:bode_exp}). Tomando como referencia la ganancia a $1\,\mathrm{kHz}$ se identifican las frecuencias de corte a $-3\,\mathrm{dB}$.
-
-\begin{table}[H]
-\centering
-\caption{Barrido experimental en frecuencia.}
-\label{tab:bode_exp}
-\resizebox{\columnwidth}{!}{%
-\begin{tabular}{@{}ccccc@{}}
-\toprule
-$f\,[\Hz]$ & $V_{in}\,[\mathrm{V_{p}}]$ & $V_{out}\,[\mathrm{V_{p}}]$ & $G\,[\mathrm{V/V}]$ & $G\,[\mathrm{dB}]$ \\ \midrule
-$20$    & --- & --- & --- & --- \\
-$50$    & --- & --- & --- & --- \\
-$100$   & --- & --- & --- & --- \\
-$500$   & --- & --- & --- & --- \\
-$1000$  & --- & --- & --- & --- \\
-$5000$  & --- & --- & --- & --- \\
-$10000$ & --- & --- & --- & --- \\
-$20000$ & --- & --- & --- & --- \\
-$50000$ & --- & --- & --- & --- \\
-$100000$ & --- & --- & --- & --- \\ \bottomrule
-\end{tabular}%
-}
-\end{table}
+\subsection{Respuesta en extremos}
+Se aplicó una señal de amplitud de $6V_{pap}$ a $20\mathrm{Hz}$ y  a $20\mathrm{KHz}$ para medir el buen funcionamiento en el rango auidble.
 
 \begin{figure}[H]
     \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Diagrama de Bode experimental graficado a partir de la Tabla~\ref{tab:bode_exp} y superpuesto con la simulación}
-    \caption{Respuesta en frecuencia experimental y comparación con la simulada.}
-    \label{fig:bode_exp}
+    \includegraphics[width=0.45\textwidth]{imagenes/prueba20.jpeg}
+    \caption{Salida del amplificador a $20\mathrm{Hz}$}
+    \label{fig:prueba20}
 \end{figure}
-
-\subsection{Distorsión y estabilidad}
-Se observó en el osciloscopio la respuesta a una onda cuadrada de $10$ a $50\,\mathrm{kHz}$ para verificar la ausencia de ringing, y se estimó la distorsión armónica con la función de FFT del instrumento a diferentes amplitudes y frecuencias (Tabla~\ref{tab:thd_exp}).
-
-Para verificar la solución de plano de masa único, con el amplificador a plena potencia se midió con el osciloscopio la tensión entre la masa del jack de entrada y la entrada de masa de la fuente, buscando una componente que siga a la señal: un valor de pocos milivoltios correlacionado con la música indicaría que la corriente de la carga está afectando a la referencia de entrada.
-
-\todo[inline]{Completar con el resultado de esa medición ($\mathrm{XXX}\,\mathrm{mV}$) y las conclusiones sobre la masa.}
-
-\begin{table}[H]
-\centering
-\caption{Distorsión armónica medida.}
-\label{tab:thd_exp}
-\begin{tabular}{@{}ccc@{}}
-\toprule
-$f\,[\mathrm{kHz}]$ & $V_{o,p}\,[\V]$ & THD $[\%]$ \\ \midrule
-$1$  & $0{,}5$ & --- \\
-$1$  & $6$     & --- \\
-$20$ & $6$     & --- \\ \bottomrule
-\end{tabular}
-\end{table}
 
 \begin{figure}[H]
     \centering
-    \missingfigure[figwidth=0.95\columnwidth]{Captura de la respuesta a onda cuadrada y espectro (FFT) de la salida}
-    \caption{Respuesta a onda cuadrada y espectro de la salida.}
-    \label{fig:osc_cuadrada}
+    \includegraphics[width=0.49\textwidth]{imagenes/prueba20k.jpeg}
+    \caption{Salida del amplificador a $20\mathrm{KHz}$}
+    \label{fig:prueba20k}
 \end{figure}
-
-\subsection{Temperatura y disipación}
-Con la etapa entregando $2{,}25\W$ durante un tiempo prolongado, se midió la temperatura del disipador y de la cápsula de los MOSFET, y se volvió a medir $I_Q$ con el circuito caliente para verificar la estabilidad térmica (Tabla~\ref{tab:temp_exp}).
-
-\begin{table}[H]
-\centering
-\caption{Temperatura de operación.}
-\label{tab:temp_exp}
-\begin{tabular}{@{}cccc@{}}
-\toprule
-$t\,[\mathrm{min}]$ & $T_{disip}\,[\Celsius]$ & $T_{Q3}\,[\Celsius]$ & $I_Q\,[\mathrm{mA}]$ \\ \midrule
-$0$  & --- & --- & --- \\
-$5$  & --- & --- & --- \\
-$15$ & --- & --- & --- \\ \bottomrule
-\end{tabular}
-\end{table}
-
-\subsection{Prueba con música}
-Se conectó la salida de audio de una computadora al jack de entrada y se reprodujo música a diferentes niveles, regulando el volumen con $RV_1$, y se evaluó la presencia de zumbido, ruido de fondo y recorte con el parlante.
-
-\todo[inline]{Describir el resultado de la prueba (nivel de entrada utilizado, ruido, zumbido, estabilidad) y agregar fotografías o capturas si corresponde.}
 
 \subsection{Comparación entre cálculo, simulación y medición}
 La Tabla~\ref{tab:comparacion} contrasta los valores teóricos, simulados y medidos.
@@ -570,35 +486,36 @@ La Tabla~\ref{tab:comparacion} contrasta los valores teóricos, simulados y medi
 \begin{tabular}{@{}lccc@{}}
 \toprule
 \textbf{Magnitud} & \textbf{Cálculo} & \textbf{Simulación} & \textbf{Medición} \\ \midrule
-$P_L$ [W] ($V_{o,p}=6\V$) & $2{,}25$ & $2{,}25$ & --- \\
-$I_Q$ [mA] & $20$ & $20$ & --- \\
-$P_S$ [W] & $7{,}16$ & --- & --- \\
-$\eta$ [\%] & $31{,}4$ & --- & --- \\
-$P_Q$ por MOSFET [W] & $2{,}46$ & --- & --- \\
-THD a $1\,\mathrm{kHz}$ [\%] & --- & $0{,}0094$ & --- \\
-THD a $20\,\mathrm{kHz}$ [\%] & --- & $0{,}181$ & --- \\
-$f_{-3\,\mathrm{dB}}$ superior & --- & $\approx 2\,\mathrm{MHz}$ & --- \\ \bottomrule
+$P_L$ [W] ($V_{o,p}=6\V$) & $2{,}224$ & $2{,}25$ & $2{,}15$ \\
+$I_Q$ [mA] & $20$ & $20$ & $20{,}06$ \\
+$P_S$ [W] & $7{,}16$ & $7{,}968$ & $7{,}158$ \\
+$\eta$ [\%] & $31{,}4$ & $27{,}91$ & $30{,}06$ \\\bottomrule
 \end{tabular}%
 }
 \end{table}
 
-%=====================================================================
-\section{Respuestas a las Preguntas de Análisis}
-\begin{enumerate}[leftmargin=*]
-    \item \textbf{¿Por qué el rendimiento real queda lejos del $78{,}5\%$ teórico?} Ese máximo $\pi/4$ sólo se alcanza con $V_{o,p} = V_{CC}$. Aquí $V_{o,p}/V_{CC} = 6/15 = 0{,}4$ y $\eta = (\pi/4)\cdot 0{,}4 = 31{,}4\%$; además se suman la potencia de reposo, las caídas en $V_{GS}$ y en los resistores de fuente, y el consumo del excitador.
-    \item \textbf{¿Qué ocurre con la distorsión de cruce si $I_Q$ se reduce a cero?} Cada MOSFET deja de conducir cuando la señal está cerca de cero y la transferencia pierde ganancia en esa zona, de modo que la distorsión aumenta; la realimentación sólo reduce parcialmente el error. En el caso extremo de $V_{GG} = 0$ (clase B), la banda muerta vale $V_{GS,N} + |V_{GS,P}| \approx 7\V$. Al subir $I_Q$ ambos dispositivos conducen en el cruce y la distorsión disminuye (Tabla~\ref{tab:thd_iq_sim}).
-    \item \textbf{¿Por qué la disipación máxima de un transistor no coincide con la máxima potencia entregada?} $P_Q$ es máxima para $V_{o,p} = 2V_{CC}/\pi \approx 9{,}5\V$ ($2{,}85\W$). A la máxima excursión, $V_{o,p}\approx V_{CC}$, cada transistor disipa $\frac{V_{CC}^2}{R_L}\left(\frac{1}{\pi} - \frac{1}{4}\right) \approx 1{,}9\W$, porque al crecer la amplitud una fracción mayor de la potencia de las fuentes se entrega a la carga.
-    \item \textbf{¿Qué error aparece si se calcula el MOSFET con $V_{GS(th)}$ como tensión de conducción normal?} $V_{GS(th)}$ se especifica con una corriente de drenaje muy pequeña ($250\uA$) y con amplia dispersión ($2$ a $4\V$); la tensión necesaria para $20\mA$ es mayor. En la simulación se necesitaron $3{,}37\V$ para el IRF9530 y se dedujeron unos $3{,}96\V$ para el canal N. Calcular con $2+2\V$ subestima $V_{GG}$ en más de $3\V$ (el valor real fue $7{,}37\V$), y los MOSFET quedarían casi sin corriente de reposo.
-    \item \textbf{¿Qué función cumple la realimentación tomada después de los transistores de salida?} Incluye la etapa de salida en el lazo: reduce su distorsión (en particular la de cruce), baja la impedancia de salida, estabiliza la ganancia y compensa en parte la dispersión y la deriva de $V_{GS}$. Tomada del lado de la carga, también corrige la caída en las pistas y en los resistores de fuente. El costo es que los polos de la etapa de salida entran al lazo, lo que obliga a compensarlo (Sección~\ref{sec:sim}).
-    \item \textbf{¿Qué cambiaría al reemplazar $R_L = 47\ohm$ por un parlante de $8\ohm$ con la misma tensión?} La corriente y la potencia se multiplican por $47/8 \approx 5{,}9$: para $V_{o,p} = 4{,}85\V$, la corriente de pico pasa de $103\mA$ a $0{,}61\A$ y la potencia de $0{,}25\W$ a $1{,}47\W$. Aumentan la potencia de las fuentes y la disipación de los transistores, la corriente que debe entregar el excitador y la exigencia sobre el disipador.
-    \item \textbf{¿Qué capacidad de corriente debería tener la etapa anterior en el ejercicio BJT?} Con $I_{B,p} = 103\mA/40 = 2{,}6\mA$ y una red de polarización con $I_R \ge 10\,I_{B,p} = 26\mA$, la etapa anterior debe poder entregar y absorber al menos $10\mA$ además de la corriente de la red. En el diseño con MOSFET no hay corriente continua de compuerta, y el operacional entrega unos $14\mA$ de pico (en simulación) por el excitador en base común.
-    \item \textbf{¿Por qué debe controlarse nuevamente $I_Q$ luego del calentamiento?} Porque la $V_{GS}$ necesaria baja con la temperatura (unos $-1{,}2\,\mathrm{mV}/\Celsius$ por dispositivo en el modelo). A $V_{GG}$ fijo, al calentarse los MOSFET $I_Q$ aumenta, y para corrientes menores que la de coeficiente térmico nulo existe realimentación térmica positiva. El acoplamiento térmico de Q1 y Q2 al disipador compensa parte de la deriva, pero $I_Q$ debe reverificarse y reajustarse con el circuito caliente.
-\end{enumerate}
+\subsection{Estabilización de la etapa de salida: red de Zobel (celda de Boucherot)}
+
+Un altavoz real presenta una impedancia dependiente de la frecuencia. Además de su resistencia óhmica en continua ($R_e$) y del pico asociado a la resonancia mecánica del cono en baja frecuencia, la inductancia propia de la bobina móvil ($L_e$) provoca que el módulo de la impedancia crezca de manera sostenida en alta frecuencia. En un amplificador realimentado con etapa de salida clase AB a MOSFET, enfrentar una carga fuertemente inductiva o de alta impedancia a frecuencias ultrasónicas degrada el margen de fase del lazo cerrado y puede inducir oscilaciones de alta frecuencia.
+
+Para garantizar una carga controlada fuera de la banda audible se incorporó a la salida del amplificador una celda de Boucherot (frecuentemente denominada red de Zobel genérica), conformada por un resistor $R_Z = 10\,\mathrm{\Omega}$ en serie con un capacitor no polarizado $C_Z = 100\,\mathrm{nF}$, conectados en paralelo con la carga. La frecuencia de corte de esta rama resulta:
+\begin{equation}
+f_{c,Z} = \frac{1}{2\pi R_Z C_Z} = \frac{1}{2\pi \cdot 10\,\mathrm{\Omega} \cdot 100\,\mathrm{nF}} \approx 159{,}2\,\mathrm{kHz}
+\end{equation}
+
+De este modo, la red absorbe una corriente despreciable y no altera la respuesta en frecuencia del amplificador. Por encima de $f_{c,Z}$, en cambio, el capacitor tiende a comportarse como un cortocircuito y fija en bornes de salida una carga predominantemente resistiva de $10\,\mathrm{\Omega}$, incluso si el altavoz se desconecta.
+
+\subsubsection{Criterio de selección: red genérica frente a compensación exacta}
+
+Si bien teóricamente es posible cancelar por completo la subida inductiva del altavoz y obtener una impedancia plana de $6{,}8\,\mathrm{\Omega}$ mediante una red de Zobel exacta dimensionada para ese transductor particular:
+\begin{align}
+R_{Z,\mathrm{ex}} &= R_e \\
+C_{Z,\mathrm{ex}} &= \frac{L_e}{R_e^2}\\
+\end{align}
+esta alternativa no se utiliza, ya que no se sabe con certeza los valores resistivos e inductivos del parlante.
 
 \section{Conclusiones}
-Se diseñó, simuló y se construyó un amplificador de potencia clase AB con salida complementaria de MOSFET, capaz de entregar $2{,}25\W$ sobre $8\ohm$ con $\pm 15\V$. La polarización mediante un multiplicador de $V_{BE}$ con trimpot permitió fijar la corriente de reposo en $20\mA$ a pesar de la dispersión de $V_{GS(th)}$, y la realimentación global con compensación de doble lazo eliminó el pico de $9\,\mathrm{dB}$ de la respuesta inicial. En simulación se obtuvieron distorsiones de $0{,}009\%$ a $1\,\mathrm{kHz}$ y $0{,}18\%$ a $20\,\mathrm{kHz}$, lo que muestra que la corriente de reposo y la realimentación reducen eficazmente la distorsión de cruce. Se estimó una resistencia térmica de disipador necesaria de unos $13\,\Celsius/\W$ para los cuatro transistores en conjunto, y el disipador ZD9 adoptado ($3{,}8\,\Celsius/\W$) la cumple con amplio margen (juntura estimada en $\approx 70\,\Celsius$).
-
-\todo[inline]{Cerrar las conclusiones con los valores experimentales finales: $I_Q$ y su deriva con la temperatura, potencia máxima sin recorte, rendimiento, THD medido, ancho de banda, temperatura del disipador y resultado de la prueba con música, y comparar con las predicciones.}
+Se diseñó, simuló y se construyó un amplificador de potencia clase AB con salida complementaria de MOSFET, capaz de entregar $2{,}15\W$ sobre $8\ohm$ con $\pm 15\V$. La polarización mediante un multiplicador de $V_{BE}$ con trimpot permitió fijar la corriente de reposo en $20\mA$ a pesar de la dispersión de $V_{GS(th)}$, y la realimentación global con compensación de doble lazo eliminó el pico de $9\,\mathrm{dB}$ de la respuesta inicial.
 
 \begin{thebibliography}{9}
 \bibitem{apunte_ea2}
